@@ -8117,6 +8117,43 @@ ${groupTitle('fa-list-check', '3.4 逆矩阵运算公式总结', '#FF3B30')}
                 </div>
             </div>
 
+            ${groupTitle('fa-bookmark', '逆与伴随 · 背诵总结（二阶 vs 三阶+）', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid var(--border-medium);">
+                        <th style="padding:0.5rem;text-align:left;">情形</th>
+                        <th style="padding:0.5rem;text-align:left;">做法</th>
+                        <th style="padding:0.5rem;text-align:left;">要点</th>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.5rem;"><strong>二阶</strong></td>
+                        <td style="padding:0.5rem;">$A^*$：<strong>主对调、副变号</strong><br>$A^{-1}=\\dfrac{1}{|A|}A^*$（主对调副变号后，整体除以 $|A|$）</td>
+                        <td style="padding:0.5rem;">口诀<strong>仅限二阶</strong>，10 秒秒杀</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.5rem;"><strong>三阶+求逆</strong></td>
+                        <td style="padding:0.5rem;">$A^{-1}$：初等行变换 $(A\\mid E)\\xrightarrow{\\text{行变换}}(E\\mid A^{-1})$</td>
+                        <td style="padding:0.5rem;">三阶及以上<strong>没有</strong>「主对调副变号」；行变换程序化不易错</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.5rem;"><strong>三阶+求伴随</strong></td>
+                        <td style="padding:0.5rem;">路线①（$A$ 可逆）：$A^*=|A|\\,A^{-1}$<br>路线②（通用）：算 $A_{ij}=(-1)^{i+j}M_{ij}$ → 按原位摆成矩阵 → <strong>转置</strong></td>
+                        <td style="padding:0.5rem;">$A^*=|A|A^{-1}$ <strong>仅当 $A$ 可逆</strong>；不可逆只能用路线②</td>
+                    </tr>
+                </table>
+                <div class="formula-label" style="color:#FF3B30;margin-top:1rem;">两条必考边界</div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    ① 三阶及以上<strong>没有「主对调、副变号」</strong>！这个口诀仅限二阶；<br>
+                    ② 若 $|A|=0$（不可逆）：逆矩阵<strong>不存在</strong>；求伴随<strong>只能用</strong>代数余子式矩阵转置，<strong>不能</strong>用 $A^*=|A|A^{-1}$（因为 $A^{-1}$ 不存在）。
+                </div>
+                <div class="formula-label" style="color:#FF3B30;margin-top:1rem;">⚠️ 超级大坑：忘了转置</div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    代数余子式<strong>按原位置摆出来</strong>的只是「代数余子式矩阵」，必须再<strong>整体转置</strong>才是伴随矩阵：<br>
+                    $$A^*=\\begin{pmatrix}A_{11}&A_{21}&A_{31}\\\\A_{12}&A_{22}&A_{32}\\\\A_{13}&A_{23}&A_{33}\\end{pmatrix}$$
+                    很多人忘了这一步，直接拿代数余子式矩阵当伴随，<strong>直接全错</strong>。
+                </div>
+            </div>
+
             ${groupTitle('fa-equals', '3.5 矩阵方程的类型与解法', '#BF5AF2')}
             <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
                 <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
