@@ -8154,6 +8154,64 @@ ${groupTitle('fa-list-check', '3.4 逆矩阵运算公式总结', '#FF3B30')}
                 </div>
             </div>
 
+            ${groupTitle('fa-lightbulb', '抽象矩阵求逆（第三法：凑 $A\\cdot B=E$）', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    <strong>核心思想</strong>：不写出矩阵的具体元素，把已知等式整理成 $A\\cdot B=E$ 的形式；由逆矩阵定义，只要 $A\\cdot B=E$，就直接得到 $A^{-1}=B$、$B^{-1}=A$。<br>
+                    <strong>目标</strong>：凑出 $A\\cdot(\\cdots)=E$，括号里的整体就是 $A^{-1}$。
+                </div>
+                <div class="formula-label" style="color:#FF3B30;margin-top:1rem;">常用公式前提（$A,B$ 均可逆）</div>
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.4rem 0.5rem;">$(A^{-1})^{-1}=A$</td>
+                        <td style="padding:0.4rem 0.5rem;">逆的逆是本身</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.4rem 0.5rem;">$(AB)^{-1}=B^{-1}A^{-1}$</td>
+                        <td style="padding:0.4rem 0.5rem;"><strong>顺序反过来</strong>！高频坑</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.4rem 0.5rem;">$(kA)^{-1}=\\dfrac{1}{k}A^{-1}\\ (k\\neq0)$</td>
+                        <td style="padding:0.4rem 0.5rem;">常数提出来变倒数</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.4rem 0.5rem;">$(A^\\mathrm{T})^{-1}=(A^{-1})^\\mathrm{T}$</td>
+                        <td style="padding:0.4rem 0.5rem;">转置与求逆可交换</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
+                        <td style="padding:0.4rem 0.5rem;">$A^*=|A|A^{-1},\\ A^{-1}=\\dfrac{1}{|A|}A^*$</td>
+                        <td style="padding:0.4rem 0.5rem;">$|A|\\neq0$ 时成立</td>
+                    </tr>
+                </table>
+            </div>
+
+            ${groupTitle('fa-wand-magic-sparkles', '凑逆标准套路（移项 → 提公因式 → 凑 $E$）', '#FF3B30')}
+            ${exampleBox("例题 · 已知 $A^2-2A=E$，求 $A^{-1}$", "由 $A^2-2A=E$ 左边提公因式 $A$（$A$ 在左，括号留左）：<br>$$A(A-2E)=E$$ 由逆矩阵定义直接得：<br>$$A^{-1}=A-2E$$<br><br><span style=\"color:#FF3B30;\">✅ 移项 → 提公因式 → 右边是 $E$，括号整体就是 $A^{-1}$。</span>")}
+            ${exampleBox("例题 · 已知 $A^2+A-3E=O$，求 $A^{-1}$", "先移项：$A^2+A=3E$；左边提公因式：$A(A+E)=3E$。右边是 $3E$，把常数写成倒数乘进去：<br>$$A\\cdot\\dfrac{1}{3}(A+E)=E$$ 故：<br>$$A^{-1}=\\dfrac{1}{3}(A+E)$$<br><br><span style=\"color:#FF3B30;\">⚠ 常数搬到右边要变号；右边系数要写成「倒数乘进去」，才能凑成 $A\\cdot B=E$。</span>")}
+
+            ${groupTitle('fa-layer-group', '分块抽象（简单款）', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    $A,B$ 均可逆，$O$ 为零矩阵：<br>
+                    $$\\begin{pmatrix}A&O\\\\O&B\\end{pmatrix}^{-1}=\\begin{pmatrix}A^{-1}&O\\\\O&B^{-1}\\end{pmatrix}$$
+                </div>
+            </div>
+
+            ${groupTitle('fa-triangle-exclamation', '抽象求逆易错提醒', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    ① 不能随便拆开：$(A+B)^{-1}\\neq A^{-1}+B^{-1}$，<strong>没有这个公式</strong>；<br>
+                    ② 一定要凑成乘积等于<strong>单位矩阵 $E$</strong>，不是零矩阵 $O$；<br>
+                    ③ 若出现 $|A|=0$，则 $A$ 不可逆；<br>
+                    ④ 积的逆要<strong>逆序</strong>：$(AB)^{-1}=B^{-1}A^{-1}$。
+                </div>
+            </div>
+
+            ${groupTitle('fa-pen-to-square', '典型练习题', '#FF3B30')}
+            ${exampleBox("练习 1 · 证明可逆并求 $A^{-1}$", "已知方阵 $A$ 满足 $A^2-3A-2E=O$，证明 $A$ 可逆并写出 $A^{-1}$。<br><br><strong>解</strong>：移项得 $A^2-3A=2E$，提公因式：$A(A-3E)=2E$，即 $A\\cdot\\dfrac{1}{2}(A-3E)=E$。<br>故 $A$ 可逆，且 $A^{-1}=\\dfrac{1}{2}(A-3E)$。")}
+            ${exampleBox("练习 2 · 抽象式求逆", "已知 $A,B$ 均可逆，求 $(ABA^\\mathrm{T})^{-1}$。<br><br><strong>解</strong>：积的逆逆序拆：<br>$(ABA^\\mathrm{T})^{-1}=(A^\\mathrm{T})^{-1}B^{-1}A^{-1}=(A^{-1})^\\mathrm{T}B^{-1}A^{-1}$。<br><br><span style=\"color:#FF3B30;\">✅ 两步：先整体逆序，再用 $(A^\\mathrm{T})^{-1}=(A^{-1})^\\mathrm{T}$。</span>")}
+            ${memoryBox('抽象求逆口诀', '移项 → 提公因式（A 在左则括号留左）→ 右边常数写成倒数凑 E → 括号整体就是 A⁻¹。核心：凑 $A\\cdot B=E$，不是背结论。')}
+
             ${groupTitle('fa-equals', '3.5 矩阵方程的类型与解法', '#BF5AF2')}
             <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
                 <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
