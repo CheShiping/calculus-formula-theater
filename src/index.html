@@ -3363,6 +3363,27 @@ function buildIntegralDetail() {
                 <p>回代 $\\tan t=\\frac xa,\\ \\sec t=\\frac{\\sqrt{x^2+a^2}}a$：$\\boxed{\\ln\\left|x+\\sqrt{x^2+a^2}\\right|+C}$。</p>
             `)}
 
+            <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:0.4rem;">
+                <div class="formula-label" style="color:#BF5AF2;">题型 · 配方之后再三角换元（考试高频）</div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    <strong>识别</strong>：根号下是二次三项式 $x^2+px+q$，不能直接套 $\\sqrt{a^2\\pm x^2}$——先<strong>配方</strong>，把二次三项式变成 $(x+m)^2+a^2$，再令 $u=x+m$ 换元，最后按 $\\sqrt{u^2+a^2}$ 做三角代换。<br>
+                    <strong>两步走</strong>：① 配方（一次项系数一半的平方）；② 令 $u=x+m$，化为 $\\displaystyle\\int\\frac{du}{\\sqrt{u^2+a^2}}$，再令 $u=a\\tan t$。
+                </div>
+            </div>
+            ${exampleBox('高频题型 · 配方之后再三角换元', `
+                <p>求 $\\displaystyle\\int\\frac{1}{\\sqrt{x^2+2x+5}}\\,dx$。</p>
+                <p><strong>来源</strong>：专升本高频题型，按同等难度编制。</p>
+                <p><strong>提示</strong>：先配方 $x^2+2x+5=(x+1)^2+4$，令 $u=x+1$ 再换元。</p>
+                <p><strong>解</strong>：① 配方：$x^2+2x+5=(x+1)^2+2^2$；</p>
+                <p>② 令 $u=x+1$，则 $du=dx$，原式化为 $\\displaystyle\\int\\frac{du}{\\sqrt{u^2+2^2}}$；</p>
+                <p>③ 三角换元：令 $u=2\\tan t$，则 $du=2\\sec^2t\\,dt$，$\\sqrt{u^2+2^2}=2\\sec t$：</p>
+                <p>$$\\int\\frac{du}{\\sqrt{u^2+2^2}}=\\int\\frac{2\\sec^2t}{2\\sec t}\\,dt=\\int\\sec t\\,dt=\\ln|\\sec t+\\tan t|+C_1$$</p>
+                <p>④ 回代：$\\tan t=\\frac u2=\\frac{x+1}{2}$，$\\sec t=\\frac{\\sqrt{u^2+4}}{2}=\\frac{\\sqrt{x^2+2x+5}}{2}$：</p>
+                <p>$$\\ln\\left|\\frac{x+1+\\sqrt{x^2+2x+5}}{2}\\right|+C_1=\\ln\\left(x+1+\\sqrt{x^2+2x+5}\\right)+C$$</p>
+                <p>（$x+1+\\sqrt{x^2+2x+5}>0$ 恒成立，绝对值可去掉；$-\\ln2$ 并入常数 $C$。）</p>
+                <div style="border-left:3px solid rgba(255,214,10,0.4);background:rgba(255,214,10,0.06);padding:0.5rem 0.9rem;margin:0.6rem 0;border-radius:0 8px 8px 0;font-size:0.82rem;color:var(--text-muted);">💡 熟练后可直接套 $\\displaystyle\\int\\frac{du}{\\sqrt{u^2+a^2}}=\\ln|u+\\sqrt{u^2+a^2}|+C$（「塞进去弹出来」），配完方一步出答案；关键是先配方把 $x^2+2x+5$ 变成 $(x+1)^2+4$。</div>
+            `)}
+
             ${groupTitle('fa-diagram-project', '4.6 遇二次函数：四招处理策略（先判断，再动笔）', '#FF9F0A')}
             <div class="text-note">
                 被积函数（或根号里）出现二次三项式 $ax^2+bx+c$ 时，不要一上来就硬凑。先算判别式 $\\Delta=b^2-4ac$，再按下面四招对号入座：<strong>能因式分解 → 拆分；不能分解 → 配方；出现平方减平方 → 平方差；根号下是平方结构 → 三角代换。</strong>

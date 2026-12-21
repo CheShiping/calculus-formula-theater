@@ -267,6 +267,13 @@
 - 仅 `exampleBox` + 自定义 `formula-card` 增量，未新增 `formulaCard(...)` 调用，公式总数 438 与 `formulas.js` 均未变（避免 review 翻卡 id 变化）。
 - 证据：inline script `node --check` 语法检查通过；`npm run dev` 浏览器实测 4.6 节对照表、4 张策略卡、4 张例题翻卡与 KaTeX 渲染正常，无控制台 error。
 
+## 更新（2026-12-21·二）— 三角换元新增「配方之后再三角换元（考试高频）」
+
+- `src/index.html`（不定积分 tab，4.5 三角代换下、4.6 策略之前）新增题型卡 + 翻卡例题：$\int\frac{dx}{\sqrt{x^2+2x+5}}$，按用户提示先配方 $(x+1)^2+4$、令 $u=x+1$、再令 $u=2\tan t$，答案 $\ln(x+1+\sqrt{x^2+2x+5})+C$；4.6「遇二次函数四招策略」继续留在「不定积分」标签下。
+- `notes/04-一元函数积分学.md` §4.5 同步新增「配方之后再三角换元（考试高频）」。
+- 仅增量添加，未新增 `formulaCard(...)`，公式总数 438 与 `formulas.js` 不变。
+- 证据：inline script 语法检查通过；浏览器实测题型卡、提示与例题翻卡渲染正常，无控制台 error。
+
 ## 下一步（按优先级）
 
 1. **加新内容时**：严格走 AGENTS.md 第 4 节五步流程——先写 `notes/` 笔记 → 等用户审核 → 在 `index.html` 对应 `buildXxxDetail()` 增量追加 `formulaCard` → 跑 `extractFormulas.mjs` → `npm run dev` 核对双主题。
