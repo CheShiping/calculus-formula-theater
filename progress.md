@@ -259,6 +259,14 @@
 - 同步计数：`src/index.html`（SEO / path-count）、`src/review.html`、`README.md`、`AGENTS.md`、`feature_list.json`。
 - 证据：inline script `new Function` 语法检查 6 个脚本 0 错误；执行 `buildLinearDetail()` 成功（6 tab、3.1–3.5 齐全、无 undefined/NaN）；`formulas.js` 动态 import 成功（438 条、linalg 8、末条 `linalg_008 上/下三角`）；`npm run build` 成功（7 个 HTML）。
 
+## 更新（2026-12-21）— 积分新增「遇二次函数：四招处理策略」
+
+- `src/index.html`（`buildIntegralDetail()` 不定积分 tab，4.5 三角代换之后）新增 4.6 节：对照表 + 4 张策略卡 + 4 道翻卡例题，覆盖「拆分（Δ>0 部分分式）→ 配方（一次项系数一半的平方）→ 平方差（u²−a²）→ 三角代换（√(a²−x²)）」；知识地图补充一行索引。
+- 例题：$\int\frac{x+4}{x^2-5x+6}dx$、$\int\frac{dx}{x^2-6x+13}$、$\int\frac{dx}{4x^2-9}$、$\int\sqrt{4-x^2}dx$；均为专升本解答题常考通式、按同等难度编制（检索近年真题未找到可逐字对应的题目）。
+- `notes/04-一元函数积分学.md` 新增 §4.6 同步完整讲解与 4 道例题。
+- 仅 `exampleBox` + 自定义 `formula-card` 增量，未新增 `formulaCard(...)` 调用，公式总数 438 与 `formulas.js` 均未变（避免 review 翻卡 id 变化）。
+- 证据：inline script `node --check` 语法检查通过；`npm run dev` 浏览器实测 4.6 节对照表、4 张策略卡、4 张例题翻卡与 KaTeX 渲染正常，无控制台 error。
+
 ## 下一步（按优先级）
 
 1. **加新内容时**：严格走 AGENTS.md 第 4 节五步流程——先写 `notes/` 笔记 → 等用户审核 → 在 `index.html` 对应 `buildXxxDetail()` 增量追加 `formulaCard` → 跑 `extractFormulas.mjs` → `npm run dev` 核对双主题。
