@@ -274,6 +274,14 @@
 - 仅增量添加，未新增 `formulaCard(...)`，公式总数 438 与 `formulas.js` 不变。
 - 证据：inline script 语法检查通过；浏览器实测题型卡、提示与例题翻卡渲染正常，无控制台 error。
 
+## 更新（2026-12-26）— 微分方程二阶非齐次新增「已知三个特解 → 反求微分方程」题型
+
+- `src/index.html`（`buildEquationDetail()` 的「二阶非齐次」tab，配套练习 3 之后）新增分组「题型：已知三个特解 → 反求微分方程（性质逆用）」：题型卡（核心结论「非齐次方程的两个特解之差是齐次方程的解」+ 四步走逻辑链）、口诀 memoryBox、翻卡例题（$y_1^*=e^{3x}$、$y_2^*=e^x+e^{3x}$、$y_3^*=e^{2x}+e^{3x}$ → 取差得 $e^x,e^{2x}$ → 特征方程 $(r-1)(r-2)=0$ → 齐次 $y''-3y'+2y=0$ → 代回 $y^*=e^{3x}$ 求右端 $f(x)=2e^{3x}$ → 答案 $y''-3y'+2y=2e^{3x}$；含验证、线性相关/线性无关「拆开讲」、完整逻辑链与补充口诀）。
+- 同类考法参考：2024 年河南专升本 · 选择 19（已知三个特解求通解）。
+- 同步：知识地图（`eq-map` 与 notes §一）补一行索引；「速查总表」加表格行 + 口诀卡（7→8 条）；`notes/06-微分方程.md` §7.5 新增「难 5-9」完整过程，§五 / §六 / §7.6 同步登记。
+- 仅 `exampleBox` + 自定义 `formula-card` 增量，未新增 `formulaCard(...)` 调用，公式总数 438 与 `formulas.js` 均未变（避免 review 翻卡 id 变化）。
+- 证据：inline script `new Function` 语法检查 0 错误；Node vm 执行 `buildEquationDetail()` 成功（7 tab、二阶非齐次 9 张例题卡、无 undefined/NaN）；浏览器实测（`npm run dev`）新分组/题型卡/口诀/翻转卡渲染与 KaTeX 正常，无 console error。
+
 ## 下一步（按优先级）
 
 1. **加新内容时**：严格走 AGENTS.md 第 4 节五步流程——先写 `notes/` 笔记 → 等用户审核 → 在 `index.html` 对应 `buildXxxDetail()` 增量追加 `formulaCard` → 跑 `extractFormulas.mjs` → `npm run dev` 核对双主题。

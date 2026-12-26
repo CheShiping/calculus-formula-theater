@@ -4233,6 +4233,7 @@ function buildEquationDetail() {
                     └── <strong>二阶线性微分方程</strong><br>
                         ├─ 齐次（4.1）← 特征方程法，三种根对应三种通解<br>
                         ├─ 非齐次（4.2）← 齐次通解 + 特解（待定系数法）<br>
+                        ├─ 性质逆用：已知三个特解 → 反求微分方程<br>
                         └─ 例题（4.3）← 完整计算流程示范
                 </div>
             </div>
@@ -4835,6 +4836,51 @@ function buildEquationDetail() {
                 <p>$$\\boxed{\\,y=C_1+C_2e^{-x}+\\left(\\frac16x+\\frac{1}{36}\\right)e^{2x}\\,}$$</p>
                 <p>💡 <strong>抢分点</strong>：$r=0$ 给出常数解 $C_1$（别误写成 $C_1e^{x}$）；$\\alpha=2$ 非特征根所以 $k=0$、特解不带 $x$；代完只剩 $6a$ 与 $6b+5a$ 两组系数关系。</p>
             `)}
+
+            ${groupTitle('fa-rotate-left', '题型：已知三个特解 → 反求微分方程（性质逆用）', '#FF6B9D')}
+            <div class="formula-card" style="--card-accent:#FF6B9D;margin-bottom:1rem;">
+                <div class="formula-label" style="color:#FF6B9D;">核心结论（二阶线性非齐次微分方程性质）</div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);"><strong>非齐次方程的两个特解之差是齐次方程的解。</strong> 即若 $y_1^*,y_2^*$ 都是非齐特解，则 $\\boldsymbol{y_2^*-y_1^*}$ 是对应齐次方程的解。</div>
+                <div class="formula-label" style="color:#FF6B9D;margin-top:1rem;">四步走（完整逻辑链）</div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    <strong>① 相减</strong>：非齐次特解相减 → 得到齐次的解<br>
+                    <strong>② 检验</strong>：检验这两个齐次解<strong>线性无关</strong> → 确认是基础解系<br>
+                    <strong>③ 写方程</strong>：由基础解系写出特征方程、齐次方程<br>
+                    <strong>④ 代回</strong>：再代回一个特解，算出非齐次右端项
+                </div>
+            </div>
+            ${memoryBox('补充专升本口诀', 'n 阶齐次常系数线性微分方程，需要 <strong>n 个线性无关解</strong>，才能拼成全部齐次通解。')}
+            ${exampleBox('难度提升 · 二阶非齐次逆向（已知三个特解反求方程）· y₁*=e³ˣ, y₂*=eˣ+e³ˣ, y₃*=e²ˣ+e³ˣ', `
+                <p>已知三个特解 $y_1^*=e^{3x}$、$y_2^*=e^{x}+e^{3x}$、$y_3^*=e^{2x}+e^{3x}$ 是某二阶线性非齐次微分方程的三个特解，求该微分方程。</p>
+                <p><strong>来源</strong>：专升本高频逆向题型（同类考法：2024 年河南专升本 · 选择 19「已知三个特解求通解」）。</p>
+                <p><strong>解</strong>：<strong>核心结论（二阶线性非齐次微分方程性质）</strong>：<strong>非齐次方程的两个特解之差是齐次方程的解。</strong> 即若 $y_1^*,y_2^*$ 都是非齐特解，则 $\\boldsymbol{y_2^*-y_1^*}$ 是对应齐次方程的解。</p>
+                <p><strong>① 已知三个特解</strong>：</p>
+                <p>$$y_1^*=e^{3x},\\quad y_2^*=e^x+e^{3x},\\quad y_3^*=e^{2x}+e^{3x}$$</p>
+                <p><strong>② 取差</strong>：</p>
+                <p>$$\\begin{aligned}y_2^*-y_1^* &= e^{x}\\\\ y_3^*-y_1^* &= e^{2x}\\end{aligned}$$</p>
+                <p>$e^{x},e^{2x}$ 线性无关，是二阶齐次方程的两个基础解。</p>
+                <p>齐次特征根：$r_1=1,\\ r_2=2$</p>
+                <p><strong>③ 特征方程</strong>：</p>
+                <p>$$(r-1)(r-2)=0 \\implies r^2-3r+2=0$$</p>
+                <p>对应的齐次微分方程：</p>
+                <p>$$y''-3y'+2y=0$$</p>
+                <p><strong>④ 设原非齐次方程</strong>：</p>
+                <p>$$y''-3y'+2y = f(x)$$</p>
+                <p>把特解 $y^*=e^{3x}$ 代入求右端 $f(x)$：</p>
+                <p>$$\\begin{aligned}(y^*)' &= 3e^{3x},\\quad (y^*)''=9e^{3x}\\\\ f(x) &= 9e^{3x}-3\\cdot 3e^{3x}+2\\cdot e^{3x}=2e^{3x}\\end{aligned}$$</p>
+                <p>✅ 所求微分方程：</p>
+                <p>$$\\boldsymbol{y''-3y'+2y = 2e^{3x}}$$</p>
+                <p><strong>验证</strong>：$e^x+e^{3x}$、$e^{2x}+e^{3x}$ 代入同样满足等式。</p>
+                <p><strong>要不要我顺带把它的通解写出来？一句话</strong>：二阶齐次方程，<strong>只要拿到两个线性无关的解，它们就构成基础解系，齐次通解就是 $C_1y_1+C_2y_2$</strong>。</p>
+                <p><strong>拆开讲</strong>：</p>
+                <p>1. 如果只是两个解，但线性相关（比如一个是另一个倍数，像 $e^x$ 和 $2e^x$），本质只算"一个独立解"。二阶方程需要<strong>两个独立的解</strong>才能拼出全部齐次解，不够就写不出齐次通解，也就写不出特征方程。</p>
+                <p>2. 刚才题里得到 $e^{x}$、$e^{2x}$：</p>
+                <p>　- 不存在常数 $k$，使得 $e^{2x}=k\\cdot e^{x}$，所以线性无关；<br>　- 二阶，两个线性无关解 → 基础解系就是它们；<br>　- 直接读出特征根 $r_1=1,\\; r_2=2$，然后写出齐次方程。</p>
+                <p><strong>放到这道题的完整逻辑链</strong>：</p>
+                <p>· 非齐次特解相减 → 得到齐次的解<br>· 检验这两个齐次解<strong>线性无关</strong> → 确认是基础解系<br>· 由基础解系写出特征方程、齐次方程<br>· 再代回一个特解，算出非齐次右端项</p>
+                <p>如果它们线性相关，这一套就走不通，你没法确定两个特征根。</p>
+                <p>💡 <strong>补充专升本口诀</strong>：n 阶齐次常系数线性微分方程，需要 <strong>n 个线性无关解</strong>，才能拼成全部齐次通解。</p>
+            `)}
         </div>
     `;
 
@@ -4963,11 +5009,17 @@ function buildEquationDetail() {
                         <td style="padding:0.5rem;">特征方程 → 三种根套三种通解</td>
                         <td style="padding:0.5rem;">判别式定根的类型</td>
                     </tr>
-                    <tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);">
                         <td style="padding:0.5rem;">二阶非齐次线性</td>
                         <td style="padding:0.5rem;">右端 $=P(x)e^{\\alpha x}$</td>
                         <td style="padding:0.5rem;">齐通解 + 设特解 $x^k e^{\\alpha x}Q(x)$</td>
                         <td style="padding:0.5rem;">$k$ 由 $\\alpha$ 对根定</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem;">已知三个特解反求方程</td>
+                        <td style="padding:0.5rem;">给三个非齐特解</td>
+                        <td style="padding:0.5rem;">特解相减得齐次解 → 特征方程 → 代回特解求 $f(x)$</td>
+                        <td style="padding:0.5rem;">两齐次解必须线性无关</td>
                     </tr>
                 </table>
             </div>
@@ -5002,8 +5054,12 @@ function buildEquationDetail() {
                     <div class="formula-label" style="color:#5AC8FA;">一阶方法选择</div>
                     <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">先看分离 → 再看线性 → 最后看 y/x</div>
                 </div>
+                <div class="formula-card" style="--card-accent:#FF6B9D;">
+                    <div class="formula-label" style="color:#FF6B9D;">已知特解反求方程</div>
+                    <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">非齐特解相减得齐次解；n 阶要 n 个线性无关解</div>
+                </div>
             </div>
-            ${memoryBox('考前必背', '这 7 条口诀覆盖了微分方程全部考点。遇到题目先识别类型，再套对应口诀，最后按流程求解。')}
+            ${memoryBox('考前必背', '这 8 条口诀覆盖了微分方程全部考点。遇到题目先识别类型，再套对应口诀，最后按流程求解。')}
         </div>
     `;
 
