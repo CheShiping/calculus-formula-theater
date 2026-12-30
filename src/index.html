@@ -1356,7 +1356,7 @@
                 <h1 id="path-title">从地基开始，<br>每一步都有来处。</h1>
                 <p>公式不是散点。沿着知识路径复习，可以看到章节之间如何相互支撑；需要巩固时，随时进入你原来的公式详情和简洁翻卡。</p>
             </div>
-            <p class="path-count">459 FORMULAS<br>按章节建立联动记忆</p>
+            <p class="path-count">460 FORMULAS<br>按章节建立联动记忆</p>
         </section>
         <section class="learning-path" aria-label="高数知识路径">
             <article class="path-row"><button class="path-node" style="--node-color:var(--path-blue)" onclick="enterDetail('function')"><h2>函数 · 极限 · 连续</h2><p>定义域、极限方法、连续与间断点，是后续变化的坐标系。</p><span class="path-meta">22 条内容 · 先修模块</span></button></article>
@@ -5265,7 +5265,11 @@ function buildMultivarDetail() {
             ${groupTitle('fa-flag-checkered', '2.8 / 2.9 隐函数一、二阶偏导（满分冲刺）', '#BF5AF2')}
             ${memoryBox('给满分冲刺的建议', '本章「隐函数求一阶偏导」常与复合结构结合考（即 $z$ 里面还嵌着 $x,y$），属偏难题。目标是满分、愿意考前 1-2 个月提前啃再看这里；一般掌握 2.7 的四种题型即可。')}
             ${exampleBox('例题（复合隐函数一阶）', '设 $z=f(x+y,\\ xy)$，其中 $f$ 可微，求 $\\dfrac{\\partial z}{\\partial x}$。<br><br><strong>解</strong>（显式抽象复合，先按 2.6 处理）：令 $\\square_1=x+y,\\ \\square_2=xy$：$\\frac{\\partial z}{\\partial x}=f_1\'\\cdot1+f_2\'\\cdot y=f_1\'(x+y,xy)+y\\,f_2\'(x+y,xy)$。')}
+            ${formulaCard('多12', '隐函数二阶偏导（两种做法）', '$$\\frac{\\partial^2 z}{\\partial x^2}=\\frac{\\partial}{\\partial x}\\Big(-\\frac{F_x}{F_z}\\Big),\\qquad \\frac{\\partial^2 z}{\\partial x\\partial y}=\\frac{\\partial}{\\partial y}\\Big(-\\frac{F_x}{F_z}\\Big)$$', '做法① 先求一阶，再对结果继续求偏导（z 仍是 x,y 的函数，商法则+链式）；做法② 直接对 F_x,F_y,F_z 再求混合偏导；最常考 z_xx、z_xy、z_yy', '#BF5AF2')}
+            ${memoryBox('考试提示', '隐函数二阶偏导最常考 $\\dfrac{\\partial^2 z}{\\partial x^2}$、$\\dfrac{\\partial^2 z}{\\partial x\\partial y}$、$\\dfrac{\\partial^2 z}{\\partial y^2}$ 三个。做法①：先求一阶，再对结果继续求偏导（商法则，$z$ 仍是 $x,y$ 的函数）；做法②：直接对 $F_x,F_y,F_z$ 再求混合偏导。推荐①，一步一步写不容易乱。')}
             ${exampleBox('例题（隐函数二阶）', '设 $x^2+y^2+z^2=1$ 确定 $z=z(x,y)$，求 $\\dfrac{\\partial^2 z}{\\partial x^2}$。<br><br><strong>解</strong>：由 2.7，$\\frac{\\partial z}{\\partial x}=-\\frac{x}{z}$。再对 $x$ 求偏导（注意 $z$ 是 $x$ 的函数，用商的求导 + 链式）：<br>$\\frac{\\partial^2 z}{\\partial x^2}=\\frac{\\partial}{\\partial x}\\Big(-\\frac{x}{z}\\Big)=-\\frac{z-x\\cdot z_x}{z^2}=-\\frac{z-x\\left(-\\frac{x}{z}\\right)}{z^2}=-\\frac{z^2+x^2}{z^3}$<br><br>💡 联动记忆：这是第二章「隐函数二阶导」思路的多元版——把已求出的 $z_x$ 保留，遇到 $z$ 回代 $z_x=-\\frac{x}{z}$，阶梯式求导。')}
+            ${exampleBox('题 1（隐函数二阶 · 对 x 求两次）', '设由方程 $x^2+y^2+z^2-4z=0$ 确定隐函数 $z=z(x,y)$，求 $\\dfrac{\\partial^2 z}{\\partial x^2}$。<br><br><strong>解</strong>：<br>① 一阶：$F=x^2+y^2+z^2-4z$，$F_x=2x$，$F_z=2z-4$，故 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{2x}{2z-4}=\\dfrac{x}{2-z}$。<br>② 再对 $x$ 求偏导（$z$ 仍是 $x$ 的函数，商的求导法则）：$\\dfrac{\\partial^2 z}{\\partial x^2}=\\dfrac{1\\cdot(2-z)-x\\cdot(-z_x)}{(2-z)^2}=\\dfrac{(2-z)+x\\cdot\\frac{x}{2-z}}{(2-z)^2}=\\dfrac{(2-z)^2+x^2}{(2-z)^3}$。<br>💡 易错点：$F_z=2z-4$ 别漏 $-4$；负号处理干净——$-\\dfrac{2x}{2(z-2)}=\\dfrac{x}{2-z}$（分母写成 $2-z$，后面全好算）。')}
+            ${exampleBox('题 2（隐函数二阶 · 混合偏导）', '由 $e^z-xyz=0$ 确定 $z=z(x,y)$，求 $\\dfrac{\\partial^2 z}{\\partial x\\partial y}$。<br><br><strong>解</strong>：<br>① 一阶：$F=e^z-xyz$，$F_x=-yz$，$F_y=-xz$，$F_z=e^z-xy$，故 $z_x=\\dfrac{yz}{e^z-xy}$，$z_y=\\dfrac{xz}{e^z-xy}$。<br>② 对 $z_x$ 再求 $y$ 的偏导（商法则 + 链式）：$\\dfrac{\\partial^2 z}{\\partial x\\partial y}=\\dfrac{(z+y z_y)(e^z-xy)-yz(e^z z_y-x)}{(e^z-xy)^2}$。<br>③ 代 $z_y=\\dfrac{xz}{e^z-xy}$，分子化为 $z(e^z-xy)+2xyz-\\dfrac{xyz^2e^z}{e^z-xy}$，通分整理：$\\dfrac{\\partial^2 z}{\\partial x\\partial y}=\\dfrac{z(e^z-xy)^2+2xyz(e^z-xy)-xyz^2e^z}{(e^z-xy)^3}$。<br>💡 易错点：分子 $yz$ 对 $y$ 求导是乘积法则 $z+y z_y$（最易漏 $y z_y$ 项）；分母 $e^z-xy$ 对 $y$ 求导是 $e^z z_y-x$（链式别丢）。<br>🎯 加分化简：代 $e^z=xyz$ 进结果，可化简为 $-\\dfrac{z}{xy(z-1)^3}$。')}
         </div>
     `;
 

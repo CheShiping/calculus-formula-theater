@@ -294,6 +294,14 @@
 - `AGENTS.md`：模块映射表 + 模块固定集合 + 公式总量 459 同步更新。
 - 证据：`node scripts/extractFormulas.mjs` 输出 `抽出 459 条 formulaCard`，分 13 个模块（limit 13 / deriv 94 / integral 80 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / vector 75 / linalg 8 / matrix 41 / linSys 20 / vecGroup 21）；主内联脚本（774KB）`new Function` 语法检查通过（script #0 的 "Unexpected token ':'" 为 git HEAD 历史遗留，非本次引入）；vm 执行 `buildVectorGroupDetail()` 成功：8 tab id ↔ 8 section id 一一对应、21 张 formulaCard、KaTeX $$ 定界符 244 个平衡；HTTP 200 验证 index 含 vectorGroup、formulas.js 含 vecGroup 21 条；review.html 由 MODULES 驱动自动同步（无硬编码映射）。浏览器真机验证 BLOCKED（浏览器环境 viewport 故障，两次尝试均无法初始化，非代码问题），已用「源码结构 + 模拟执行 + HTTP」三层验证替代。
 
+## 更新（2026-12-30）— 多元函数微分学 §2.9 隐函数二阶偏导增量（两种做法 + 两道题）
+
+- **notes/07-多元函数微分学.md §2.9**（用户初版 + AI 润色，经用户确认）：新增「默认套路」（$F(x,y,z)=0$ 确定 $z=z(x,y)$，一阶公式回指 2.7）、「二阶偏导两种做法」对照表（① 先求一阶再继续求偏导 / ② 直接对 $F_x,F_y,F_z$ 再求混合偏导，各配关键提醒）、🎯 考试提示（最常考 $z_{xx},z_{xy},z_{yy}$）。
+- **题 2 答案修正（重要）**：用户原稿 $\frac{z(e^z-xy)-xyz^2}{(e^z-xy)^3}$ 有误——分子 $yz$ 对 $y$ 求导漏了乘积法则的 $y z_y$ 项。修正为 $\frac{z(e^z-xy)^2+2xyz(e^z-xy)-xyz^2e^z}{(e^z-xy)^3}$；代点 $(\frac{e^2}{2},1,2)$ 得 $-\frac{4}{e^2}$，与隐函数显式解 $z=-W(-\frac{1}{xy})$（Lambert W）数值验算一致；附化简彩蛋：代 $e^z=xyz$ 得 $-\frac{z}{xy(z-1)^3}$。题 1（$x^2+y^2+z^2-4z=0$，$z_{xx}=\frac{(2-z)^2+x^2}{(2-z)^3}$）验算无误，原样录入。
+- **src/index.html**（`buildMultivarDetail()` 链式与隐函数 tab §2.9 区，仅增量）：新增 `formulaCard('多12','隐函数二阶偏导（两种做法）')` + `memoryBox('考试提示')` + `exampleBox` 题 1、题 2（置于既有「例题（隐函数二阶）」之后，知识点与题目同区）；首页 path-count 459 → **460 FORMULAS**。
+- **src/data/formulas.js**：手动追加 `multivar_011`（多12 卡）并同步 `MODULES` 中 multivar count 10→11；**未跑 extractFormulas.mjs**（遵守「index 已消费 formulas.js、脚本会覆盖既有卡数据」约束），既有卡片 id 不变、翻卡进度不受影响。
+- **AGENTS.md / feature_list.json**：公式总量 459→460，multivar 10→11，evidence 追加本次记录。
+
 ## 下一步（按优先级）
 
 1. **加新内容时**：严格走 AGENTS.md 第 4 节五步流程——先写 `notes/` 笔记 → 等用户审核 → 在 `index.html` 对应 `buildXxxDetail()` 增量追加 `formulaCard` → 跑 `extractFormulas.mjs` → `npm run dev` 核对双主题。

@@ -2111,6 +2111,15 @@ export const FORMULAS = [
     color: 'var(--color-green)',
   },
   {
+    id: 'multivar_011',
+    module: 'multivar',
+    num: '多12',
+    label: '隐函数二阶偏导（两种做法）',
+    formula: '$$\\frac{\\partial^2 z}{\\partial x^2}=\\frac{\\partial}{\\partial x}\\Big(-\\frac{F_x}{F_z}\\Big),\\qquad \\frac{\\partial^2 z}{\\partial x\\partial y}=\\frac{\\partial}{\\partial y}\\Big(-\\frac{F_x}{F_z}\\Big)$$',
+    note: '做法① 先求一阶，再对结果继续求偏导（z 仍是 x,y 的函数，商法则+链式）；做法② 直接对 F_x,F_y,F_z 再求混合偏导；最常考 z_xx、z_xy、z_yy',
+    color: '#BF5AF2',
+  },
+  {
     id: 'dblint_001',
     module: 'dblint',
     num: '',
@@ -4172,7 +4181,7 @@ export const MODULES = [
     id: 'multivar',
     title: '多元函数微分学',
     color: '#2BB8A3',
-    count: 10,
+    count: 11,
   },
   {
     id: 'dblint',
