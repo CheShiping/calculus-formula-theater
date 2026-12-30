@@ -282,6 +282,18 @@
 - 仅 `exampleBox` + 自定义 `formula-card` 增量，未新增 `formulaCard(...)` 调用，公式总数 438 与 `formulas.js` 均未变（避免 review 翻卡 id 变化）。
 - 证据：inline script `new Function` 语法检查 0 错误；Node vm 执行 `buildEquationDetail()` 成功（7 tab、二阶非齐次 9 张例题卡、无 undefined/NaN）；浏览器实测（`npm run dev`）新分组/题型卡/口诀/翻转卡渲染与 KaTeX 正常，无 console error。
 
+## 更新（2026-12-30）— 新增「向量组（线性相关性）」线代收官章节 module=vecGroup
+
+- **新模块 `vecGroup` 独立成章**（线性代数第 4 章，`linSys` 之后，线代收官）：`buildVectorGroupDetail()` 8 个 tab，**首 tab 为知识地图**：知识地图 / 向量与线性表示 / 相关与无关 / 行列式判定法 / 题型实战 / 极大线性无关组 / 秩与联动 / 速查·口诀。
+- **例题真题出处**：2025 四川专升本选择第 10 题（α₁=(1,0,1)ᵀ, α₂=(2,a,−1)ᵀ, α₃=(4,−2,1)ᵀ 线性相关求 a=−2）、2024 四川专升本选择第 10 题（α₁=(1,1,4)ᵀ, α₂=(1,3,2)ᵀ, α₃=(2,5,5)ᵀ 行列式=0 相关，且同一组数据贯穿「行列式法↔极大无关组↔秩」三视角）；经典高频题 α₁=(k,2,1)ᵀ, α₂=(2,k,0)ᵀ, α₃=(1,−1,1)ᵀ（(k−3)(k+2)，取根相关避根无关）标注「各省真题库同型」；自编题（能否表示、无关求参数 a≠5、抽象组合 α₁+α₂/α₂+α₃/α₃+α₁、4 维极大无关组 α₃=α₁+2α₂）全部标注「专升本难度·自编」。
+- **用户核心考点落地**：行列式非零↔无关 / 为0↔相关（§3.1）；k₁α₁+k₂α₂=α₃ 能表示→极大无关组的完整逻辑链（§1.3 三句话 + §5.1 流程图）；具体型四大题型（相关求参数 / 相关+无关双条件 / 选项组合判断 / 抽象组合）；特殊结论速判表 7 条（含 n+1 个 n 维必相关）；极大无关组标准流程「列拼→行变换→主元列，非主元列数字读表示式」。
+- `src/index.html`：首页 path-home 新增「向量组（线性相关性）」入口行（#a89bc9，linSys 之后）+ `case 'vectorGroup'` + header 12→13 MODULES + 438→459 FORMULAS。
+- `scripts/extractFormulas.mjs`：`sections` 与 `MODULE_ORDER` 均在 `linSys` 之后插入 `vecGroup`（color `#a89bc9`）。
+- `notes/14-线性代数-向量组.md`：完整章节笔记（用户给出题型要点 + AI 扩展，经用户审核确认），`notes/00-笔记索引.md` 登记为第 13 章（线代收官）。
+- `src/data/formulas.js`：重新生成，共 **459 条公式，13 个模块**（`vecGroup: 21`，其余模块数量与基线一致）；顺带将 3 条 dblint note 与 index.html 源头同步（历史遗留：源头已改但上次未重跑脚本）。
+- `AGENTS.md`：模块映射表 + 模块固定集合 + 公式总量 459 同步更新。
+- 证据：`node scripts/extractFormulas.mjs` 输出 `抽出 459 条 formulaCard`，分 13 个模块（limit 13 / deriv 94 / integral 80 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / vector 75 / linalg 8 / matrix 41 / linSys 20 / vecGroup 21）；主内联脚本（774KB）`new Function` 语法检查通过（script #0 的 "Unexpected token ':'" 为 git HEAD 历史遗留，非本次引入）；vm 执行 `buildVectorGroupDetail()` 成功：8 tab id ↔ 8 section id 一一对应、21 张 formulaCard、KaTeX $$ 定界符 244 个平衡；HTTP 200 验证 index 含 vectorGroup、formulas.js 含 vecGroup 21 条；review.html 由 MODULES 驱动自动同步（无硬编码映射）。浏览器真机验证 BLOCKED（浏览器环境 viewport 故障，两次尝试均无法初始化，非代码问题），已用「源码结构 + 模拟执行 + HTTP」三层验证替代。
+
 ## 下一步（按优先级）
 
 1. **加新内容时**：严格走 AGENTS.md 第 4 节五步流程——先写 `notes/` 笔记 → 等用户审核 → 在 `index.html` 对应 `buildXxxDetail()` 增量追加 `formulaCard` → 跑 `extractFormulas.mjs` → `npm run dev` 核对双主题。

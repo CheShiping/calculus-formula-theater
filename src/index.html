@@ -1348,15 +1348,15 @@
     <main class="path-home" aria-label="高数知识路径首页">
         <header class="path-nav">
             <span class="path-brand">四川专升本高数</span>
-            <span class="path-nav-copy">KNOWLEDGE PATH · 12 MODULES</span>
+            <span class="path-nav-copy">KNOWLEDGE PATH · 13 MODULES</span>
         </header>
         <section class="path-intro" aria-labelledby="path-title">
             <div>
-                <p class="path-eyebrow">KNOWLEDGE PATH · 12 MODULES</p>
+                <p class="path-eyebrow">KNOWLEDGE PATH · 13 MODULES</p>
                 <h1 id="path-title">从地基开始，<br>每一步都有来处。</h1>
                 <p>公式不是散点。沿着知识路径复习，可以看到章节之间如何相互支撑；需要巩固时，随时进入你原来的公式详情和简洁翻卡。</p>
             </div>
-            <p class="path-count">438 FORMULAS<br>按章节建立联动记忆</p>
+            <p class="path-count">459 FORMULAS<br>按章节建立联动记忆</p>
         </section>
         <section class="learning-path" aria-label="高数知识路径">
             <article class="path-row"><button class="path-node" style="--node-color:var(--path-blue)" onclick="enterDetail('function')"><h2>函数 · 极限 · 连续</h2><p>定义域、极限方法、连续与间断点，是后续变化的坐标系。</p><span class="path-meta">22 条内容 · 先修模块</span></button></article>
@@ -1371,6 +1371,7 @@
             <article class="path-row"><button class="path-node" style="--node-color:#759ba1" onclick="enterDetail('linear')"><h2>行列式</h2><p>计算、性质与展开，是线性代数部分的基础工具。</p><span class="path-meta">4 个专题 · 线性代数</span></button></article>
             <article class="path-row"><button class="path-node" style="--node-color:#8b98ba" onclick="enterDetail('matrix')"><h2>矩阵</h2><p>特殊矩阵、运算、逆与伴随、初等变换与秩，是线性代数的核心对象。</p><span class="path-meta">5 个专题 · 线性代数</span></button></article>
             <article class="path-row"><button class="path-node" style="--node-color:#9b8bb4" onclick="enterDetail('linearSystem')"><h2>线性方程组</h2><p>线性代数的落脚点：齐次/非齐次 + 增广矩阵 + 初等行变换，判定有无解、几个解，通解 = 特解 + 导出组通解。</p><span class="path-meta">6 个专题 · 线代落脚点</span></button></article>
+            <article class="path-row"><button class="path-node" style="--node-color:#a89bc9" onclick="enterDetail('vectorGroup')"><h2>向量组（线性相关性）</h2><p>线代收官：相关/无关判「谁多余」、极大无关组找「主力」、秩数「骨架」。行列式定生死、行变换找主元列，与前三章三视角互通。</p><span class="path-meta">8 个专题 · 线代收官</span></button></article>
         </section>
         <footer class="path-footer"><span>选一条路径进入章节，或直接开始你熟悉的翻卡记忆。</span><a class="path-review" href="review.html">进入翻卡记忆&nbsp; →</a></footer>
     </main>
@@ -9052,6 +9053,366 @@ function buildLinearSystemDetail() {
     return { title: '线性方程组详情（线性代数）', color: C, tabs, body: mapBody + conceptBody + solveBody + decideBody + typesBody + structureBody + frameBody + summaryBody };
 }
 
+// ---------- 向量组详情（线性代数收官章，模块 id = vecGroup） ----------
+function buildVectorGroupDetail() {
+    const C = '#a89bc9';
+    const T = 'rgba(168,155,201,0.2)';
+    const TB = 'rgba(168,155,201,0.4)';
+    const tabs = `
+        <div class="detail-tab active" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-map', this)">知识地图</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-represent', this)">向量与线性表示</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-related', this)">相关与无关</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-det', this)">行列式判定法</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-types', this)">题型实战</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-max', this)">极大线性无关组</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-rank', this)">秩与联动</div>
+        <div class="detail-tab" style="--tab-color:${T};--tab-border:${TB};" onclick="switchTab('vg-summary', this)">速查·口诀</div>
+    `;
+    // === 知识地图（第一个 tab，默认活动 section）===
+    const mapBody = `
+        <div class="detail-section active" id="vg-map">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-map-location-dot"></i> 知识地图 · 向量组（线性相关性）</div>
+            <div class="section-desc">线代收官章节。行列式给出「一个数的判据」，矩阵给出「行变换的工具」，本章回答：一组向量之间，谁是谁的线性组合、谁能被替代、谁撑起了整个组。专升本考法高度固定：选择题为主，具体型向量组一统天下——三个列向量（或行向量）拼行列式，$|A|\\neq0$ 线性无关、$|A|=0$ 线性相关，再反求未知数；以及行变换求极大线性无关组。</div>
+
+            ${groupTitle('fa-sitemap', '知识地图与学习路径', '#BF5AF2')}
+            <div class="formula-card" style="--card-accent:#BF5AF2;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    <strong>向量组</strong><br>
+                    ├── ① n 维向量：列向量 / 行向量（转置互换）· 行按行拼、列按列拼 → 方阵<br>
+                    ├── ② 线性组合与表示：$\\beta=k_1\\alpha_1+\\cdots+k_s\\alpha_s$ · 能否表示 ⟺ 以 $\\alpha$ 为系数的方程组有解<br>
+                    ├── ③ 线性相关 / 无关：$k_1\\alpha_1+\\cdots+k_s\\alpha_s=\\mathbf{0}$ 有无非零解 · 特殊结论速判（零向量 / 成比例 / 部分与整体 / n+1 个 n 维）<br>
+                    ├── ④ 具体型核心武器：行列式法（$|A|\\neq0$ 无关，$|A|=0$ 相关）<br>
+                    ├── ⑤ 四大题型：相关求参数（真题）· 相关+无关双条件讨论 · 选项组合判断 · 抽象组合<br>
+                    ├── ⑥ 极大线性无关组：最大数目的无关部分组，其余全可由它表示 · 列拼 → 行变换 → 主元列<br>
+                    └── ⑦ 秩与联动：向量组的秩 = 极大无关组个数 = 矩阵的秩 · 相关 ⟺ 秩 &lt; 向量个数
+                </div>
+            </div>
+            ${memoryBox('学习路径一句话', '先分清「表示」与「相关」两种语言（能表示 = 多余 = 相关）→ 具体型直接拼行列式，$|A|=0$ 相关、$|A|\\neq0$ 无关，含参数令行列式为零解参数 → 求极大无关组：列拼、行变、找主元，非主元列数字读表示式 → 秩收尾：换人不换数。')}
+            ${memoryBox('与行列式·矩阵·方程组的关系', '行列式给「判据」：$|A|$ 定生死；矩阵给「工具」：行变换 + 秩是求极大无关组的全部手段；方程组给「本质」：相关 ⟺ $AK=\\mathbf{0}$ 有非零解，表示 ⟺ $(\\alpha_1,\\cdots,\\alpha_s\\mid\\beta)$ 有解。前置不熟，先回看 09、10、12 三章。')}
+        </div>
+    `;
+    // === 向量与线性表示 ===
+    const representBody = `
+        <div class="detail-section" id="vg-represent">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-shapes"></i> 一、n 维向量与线性表示</div>
+            <div class="section-desc">先把「向量」「线性组合」「能否表示」这套语言立起来——它是相关 / 无关与极大无关组的公共地基。</div>
+
+            ${groupTitle('fa-1', '1.1 n 维向量', '#5AC8FA')}
+            <div class="formula-card" style="--card-accent:#5AC8FA;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$\\alpha = \\begin{pmatrix} a_1 \\\\ a_2 \\\\ \\vdots \\\\ a_n \\end{pmatrix} \\text{（列向量）}，\\qquad \\beta = (b_1, b_2, \\cdots, b_n) \\text{（行向量）}$$
+                </div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    $n$ 个数排成一行（<strong>行向量</strong>）或一列（<strong>列向量</strong>）：<br>
+                    • 行向量与列向量通过<strong>转置</strong> $T$ 互换：$\\alpha = \\beta^T$；<br>
+                    • 本章默认向量都写成<strong>列向量</strong>；题目给行向量时，转成列再算，结论相同；<br>
+                    • 全零向量记作 $\\mathbf{0}$，分量全为 0。
+                </div>
+            </div>
+            ${memoryBox('要点', '向量组就是「若干个同维数向量的集合」，记作 $\\alpha_1, \\alpha_2, \\cdots, \\alpha_s$。专升本题目里常见 3 个 3 维向量（拼 3 阶行列式）或 3~4 个 4 维向量（拼矩阵行变换）。')}
+
+            ${groupTitle('fa-2', '1.2 线性组合与线性表示', '#0A84FF')}
+            <div class="formula-card" style="--card-accent:#0A84FF;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$\\beta = k_1\\alpha_1 + k_2\\alpha_2 + \\cdots + k_s\\alpha_s$$
+                </div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    给一组数 $k_1, k_2, \\cdots, k_s$，上式称为 $\\alpha_1, \\cdots, \\alpha_s$ 的一个<strong>线性组合</strong>；若能找到这样的 $k_i$ 使等式成立，就说 <strong>$\\beta$ 可由 $\\alpha_1, \\cdots, \\alpha_s$ 线性表示</strong>。<br><br>
+                    <strong>判定方法（通向方程组）</strong>：把 $\\alpha_1, \\cdots, \\alpha_s$ 按<strong>列</strong>拼成矩阵，把 $\\beta$ 作增广列：<br>
+                    • 有解 ⟺ 能表示（解就是系数 $k_i$）；无解 ⟺ 不能表示；<br>
+                    • <strong>表示唯一</strong> ⟺ $\\alpha_1, \\cdots, \\alpha_s$ 线性无关；<strong>表示不唯一</strong> ⟺ 线性相关。
+                </div>
+            </div>
+            ${exampleBox("例题 · 能否表示（专升本难度 · 自编）", "设 $\\beta = (3,5,2)^T$，$\\alpha_1 = (1,1,1)^T$，$\\alpha_2 = (1,2,4)^T$，问 $\\beta$ 能否由 $\\alpha_1, \\alpha_2$ 线性表示？<br><br><strong>解</strong>：设 $\\beta = k_1\\alpha_1 + k_2\\alpha_2$，即解方程组 $\\begin{cases} k_1 + k_2 = 3 \\\\ k_1 + 2k_2 = 5 \\\\ k_1 + 4k_2 = 2 \\end{cases}$。对增广矩阵作行变换：$(\\alpha_1, \\alpha_2 \\mid \\beta) = \\left(\\begin{array}{cc|c} 1 & 1 & 3 \\\\ 1 & 2 & 5 \\\\ 1 & 4 & 2 \\end{array}\\right) \\xrightarrow{\\substack{r_2-r_1 \\\\ r_3-r_1}} \\left(\\begin{array}{cc|c} 1 & 1 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & 3 & -1 \\end{array}\\right) \\xrightarrow{r_3-3r_2} \\left(\\begin{array}{cc|c} 1 & 1 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & -7 \\end{array}\\right)$<br><br>末行出现 $0 = -7$ 矛盾行，$R(A) = 2 &lt; R(A \\mid \\beta) = 3$，<strong>无解</strong>——所以 $\\beta$ <strong>不能</strong>由 $\\alpha_1, \\alpha_2$ 线性表示。<br><br><span style=\"color:#FF3B30;\">对照：若把 $\\beta$ 换成 $(3,5,9)^T$，末行就是 $0=0$，解得 $k_1=1, k_2=2$，即 $\\beta = \\alpha_1 + 2\\alpha_2$，能表示。「能否表示」完全等价于「方程组有无解」——第 12 章判定的直接搬运。</span>")}
+
+            ${groupTitle('fa-3', '1.3 「能表示」的三句话（极大无关组伏笔）', '#FF9F0A')}
+            <div class="formula-card" style="--card-accent:#FF9F0A;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    对三个向量 $\\alpha_1, \\alpha_2, \\alpha_3$：<br>
+                    <strong>①</strong> 若存在 $k_1, k_2$ 使 $k_1\\alpha_1 + k_2\\alpha_2 = \\alpha_3$（<strong>能表示</strong>），则 $\\alpha_1, \\alpha_2, \\alpha_3$ 必<strong>线性相关</strong>（移项：$k_1\\alpha_1 + k_2\\alpha_2 - \\alpha_3 = \\mathbf{0}$，$\\alpha_3$ 前系数 $-1 \\neq 0$，系数不全为零）；<br>
+                    <strong>②</strong> 反过来，若 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性相关且 $\\alpha_1, \\alpha_2$ 线性无关，则 $\\alpha_3$ <strong>一定能</strong>由 $\\alpha_1, \\alpha_2$ 线性表示（且唯一）；<br>
+                    <strong>③</strong> 「$\\alpha_1, \\alpha_2$ 无关 + $\\alpha_3$ 能被表示」 ⟹ <strong>$\\{\\alpha_1, \\alpha_2\\}$ 就是 $\\{\\alpha_1, \\alpha_2, \\alpha_3\\}$ 的极大线性无关组</strong>（详见「极大线性无关组」tab）。
+                </div>
+            </div>
+            ${memoryBox('一句话', '能表示 = 多余的 = 相关的；极大无关组 = 留下「谁也替代不了谁」的那部分，其余全被它们表示。')}
+        </div>
+    `;
+    // === 相关与无关 ===
+    const relatedBody = `
+        <div class="detail-section" id="vg-related">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-scale-balanced"></i> 二、线性相关与线性无关</div>
+            <div class="section-desc">一切判定的源头是定义：考察 $k_1\\alpha_1 + \\cdots + k_s\\alpha_s = \\mathbf{0}$ 有没有非零解。</div>
+
+            ${groupTitle('fa-1', '2.1 定义（一切判定的源头）', '#0A84FF')}
+            <div class="formula-card" style="--card-accent:#0A84FF;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$k_1\\alpha_1 + k_2\\alpha_2 + \\cdots + k_s\\alpha_s = \\mathbf{0}$$
+                </div>
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;margin-top:0.8rem;">
+                    <tr style="border-bottom:1px solid var(--border-medium);">
+                        <th style="padding:0.5rem;text-align:left;">情形</th>
+                        <th style="padding:0.5rem;text-align:left;">名称</th>
+                        <th style="padding:0.5rem;text-align:left;">通俗理解</th>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">存在<strong>不全为零</strong>的 $k_i$ 使等式成立</td><td style="padding:0.5rem;"><strong>线性相关</strong></td><td style="padding:0.5rem;">有人「搭便车」——某个向量能被其余表示，组里有冗余</td></tr>
+                    <tr><td style="padding:0.5rem;">只有 $k_1 = k_2 = \\cdots = k_s = 0$</td><td style="padding:0.5rem;"><strong>线性无关</strong></td><td style="padding:0.5rem;">谁也替代不了谁，每个都不可缺</td></tr>
+                </table>
+            </div>
+            <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    <strong>与方程组的等价</strong>（列向量按列拼成矩阵 $A = (\\alpha_1, \\cdots, \\alpha_s)$，未知数向量 $K = (k_1, \\cdots, k_s)^T$）：<br>
+                    $$\\alpha_1, \\cdots, \\alpha_s \\text{ 线性相关} \\iff AK = \\mathbf{0} \\text{ 有非零解} \\iff R(A) &lt; s$$
+                    $$\\alpha_1, \\cdots, \\alpha_s \\text{ 线性无关} \\iff AK = \\mathbf{0} \\text{ 只有零解} \\iff R(A) = s$$
+                </div>
+            </div>
+
+            ${groupTitle('fa-2', '2.2 特殊结论速判表（选择题秒杀用）', '#FF9F0A')}
+            <div class="formula-card" style="--card-accent:#FF9F0A;margin-bottom:1rem;">
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid var(--border-medium);">
+                        <th style="padding:0.5rem;text-align:left;">结论</th>
+                        <th style="padding:0.5rem;text-align:left;">内容</th>
+                        <th style="padding:0.5rem;text-align:left;">说明</th>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">① 单个向量</td><td style="padding:0.5rem;">$\\alpha \\neq \\mathbf{0}$ 无关；$\\alpha = \\mathbf{0}$ 相关</td><td style="padding:0.5rem;">零向量自己就能被「非零系数」消掉</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">② 两个向量</td><td style="padding:0.5rem;">相关 ⟺ <strong>对应分量成比例</strong></td><td style="padding:0.5rem;">$(1,2,3)$ 与 $(2,4,6)$ 相关</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">③ 含零向量</td><td style="padding:0.5rem;">任何含 $\\mathbf{0}$ 的向量组<strong>必相关</strong></td><td style="padding:0.5rem;">取 $\\mathbf{0}$ 前系数 $\\neq 0$、其余全 0 即可</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">④ 部分相关</td><td style="padding:0.5rem;">部分相关 ⟹ <strong>整体必相关</strong></td><td style="padding:0.5rem;">坏分子进组，全组变坏</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">⑤ 整体无关</td><td style="padding:0.5rem;">整体无关 ⟹ <strong>任何部分组无关</strong></td><td style="padding:0.5rem;">好组抽出来的部分仍是好组</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">⑥ 个数 &gt; 维数</td><td style="padding:0.5rem;">$n+1$ 个 $n$ 维向量<strong>必相关</strong></td><td style="padding:0.5rem;">4 个 3 维向量放一起必相关，不用算</td></tr>
+                    <tr><td style="padding:0.5rem;">⑦ 无关组 + 新向量</td><td style="padding:0.5rem;">加进 $\\beta$ 后相关 ⟺ $\\beta$ 可表示（且表示式<strong>唯一</strong>）</td><td style="padding:0.5rem;">「加一个就相关」说明新向量是多余的</td></tr>
+                </table>
+            </div>
+            ${memoryBox('要点', '结论 ⑦ 是选择题最高频的抽象考法——「$\\alpha_1, \\alpha_2$ 无关，$\\alpha_1, \\alpha_2, \\beta$ 相关，问 $\\beta$ 能否由 $\\alpha_1, \\alpha_2$ 表示」答案永远是<strong>能</strong>，且表示式<strong>唯一</strong>。')}
+        </div>
+    `;
+    // === 行列式判定法 ===
+    const detBody = `
+        <div class="detail-section" id="vg-det">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-grid-2"></i> 三、具体型向量组：行列式判定法（★ 核心武器）</div>
+            <div class="section-desc">向量个数 = 维数时，把向量拼成方阵，行列式一锤定音——这是具体型选择题的核心武器。</div>
+
+            ${groupTitle('fa-1', '3.1 行列式法', '#FFD60A')}
+            <div class="formula-card" style="--card-accent:#FFD60A;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$|A| \\neq 0 \\iff \\alpha_1, \\cdots, \\alpha_n \\text{ 线性无关（满秩、可逆）} \\qquad |A| = 0 \\iff \\text{线性相关}$$
+                </div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    当向量组的<strong>向量个数 = 维数</strong>（$s = n$）时，把 $n$ 个<strong>列向量</strong>按列拼成 $n$ 阶方阵 $A$（行向量就按行摆）。<br><br>
+                    <strong>推导链（三视角互通，联动第 9、12 章）</strong>：<br>
+                    $$\\text{线性相关} \\iff AK = \\mathbf{0} \\text{ 有非零解} \\iff R(A) &lt; n \\iff |A| = 0 \\iff A \\text{ 不可逆}$$
+                </div>
+            </div>
+            ${memoryBox('两个边界', '行列式法只对「<strong>方阵</strong>」有效（个数 = 维数）。若向量个数 &gt; 维数（如 4 个 3 维向量），<strong>必线性相关</strong>（速判 ⑥），不用算；若个数 &lt; 维数（如 2 个 3 维向量），没有行列式，用秩判。题目给<strong>行向量</strong>时，把每个行向量当一行摆进去，行列式值一样（转置不改变行列式），结论完全相同。')}
+            ${exampleBox("例题 · 热身（3 阶行列式秒判）", "判断 $\\alpha_1 = (1,2,3)^T$，$\\alpha_2 = (2,4,6)^T$，$\\alpha_3 = (1,0,1)^T$ 的线性相关性。<br><br><strong>解</strong>：$\\alpha_2 = 2\\alpha_1$，两列成比例，由行列式性质 6 直接 $|A| = 0$，<strong>线性相关</strong>（不用展开计算）。")}
+        </div>
+    `;
+    // === 题型实战 ===
+    const typesBody = `
+        <div class="detail-section" id="vg-types">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-sword"></i> 四、题型实战（选择题主战场）</div>
+            <div class="section-desc">四大题型覆盖专升本具体型向量组全部考法：题型 1 与题型 3 直接来自四川近两年真题，题型 2 是各省真题库同型高频题，题型 4 是抽象扩展。</div>
+
+            ${groupTitle('fa-1', '题型 1：线性相关 → 求未知数（最高频）', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    <strong>套路</strong>：把含未知数的向量按列拼成行列式 → 令 $|A| = 0$ → 解出未知数。
+                </div>
+            </div>
+            ${exampleBox("⭐ 专升本真题（2025 年四川专升本 · 高等数学 · 选择题第 10 题）", "若向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 2 \\\\ a \\\\ -1 \\end{pmatrix}$，$\\alpha_3 = \\begin{pmatrix} 4 \\\\ -2 \\\\ 1 \\end{pmatrix}$ 线性相关，则 $a =$ ？　A. $-2$　B. $-1$　C. $1$　D. $2$<br><br><strong>解</strong>：3 个 3 维列向量，个数 = 维数，用行列式法。按第 1 列展开：<br>$|A| = \\begin{vmatrix} 1 & 2 & 4 \\\\ 0 & a & -2 \\\\ 1 & -1 & 1 \\end{vmatrix} = 1 \\cdot \\begin{vmatrix} a & -2 \\\\ -1 & 1 \\end{vmatrix} + 1 \\cdot \\begin{vmatrix} 2 & 4 \\\\ a & -2 \\end{vmatrix} = (a - 2) + (-4 - 4a) = -3a - 6$<br><br>线性相关 $\\iff |A| = 0 \\iff -3a - 6 = 0 \\iff a = -2$，选 <strong>A</strong>。<br><br><span style=\"color:#30D158;\">💡 验证（表示式读出来）：$a = -2$ 时 $\\alpha_2 = (2,-2,-1)^T$，解 $k_1\\alpha_1 + k_2\\alpha_2 = \\alpha_3$ 得 $k_1 = 2, k_2 = 1$，即 $\\alpha_3 = 2\\alpha_1 + \\alpha_2$——正是「相关 ⟺ 有人能被表示」的实例。</span>")}
+
+            ${groupTitle('fa-2', '题型 2：相关 + 无关双条件 → 讨论参数', '#FF9F0A')}
+            <div class="formula-card" style="--card-accent:#FF9F0A;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    <strong>套路</strong>：行列式含参数 → $|A| = (k - c_1)(k - c_2)\\cdots$ 因式分解 → $k = c_i$ 时<strong>相关</strong>，$k \\neq c_i$ 时<strong>无关</strong>。一道题同时给出「相关条件」和「无关条件」，是题型 1 的升级版。
+                </div>
+            </div>
+            ${exampleBox("经典高频题（专升本科目难度 · 各省真题库同型）", "设向量组 $\\alpha_1 = \\begin{pmatrix} k \\\\ 2 \\\\ 1 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 2 \\\\ k \\\\ 0 \\end{pmatrix}$，$\\alpha_3 = \\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix}$，问 $k$ 为何值时线性相关？$k$ 为何值时线性无关？<br><br><strong>解</strong>：按第 3 行展开（该行含 0，最省力）：<br>$|A| = \\begin{vmatrix} k & 2 & 1 \\\\ 2 & k & -1 \\\\ 1 & 0 & 1 \\end{vmatrix} = 1 \\cdot \\begin{vmatrix} 2 & 1 \\\\ k & -1 \\end{vmatrix} + 1 \\cdot \\begin{vmatrix} k & 2 \\\\ 2 & k \\end{vmatrix} = (-2 - k) + (k^2 - 4) = k^2 - k - 6 = (k - 3)(k + 2)$<br><br>• <strong>线性相关</strong>：$|A| = 0 \\iff k = 3$ 或 $k = -2$；<br>• <strong>线性无关</strong>：$|A| \\neq 0 \\iff k \\neq 3$ 且 $k \\neq -2$。<br><br><span style=\"color:#FF3B30;\">💡 要点：因式分解后每个根都不要漏——线性相关的条件是「取到任意一个根」，线性无关的条件是「避开所有根」。这是与题型 1（只有一个未知数）的关键区别。</span>")}
+            ${exampleBox("变体 · 线性无关求参数（专升本难度 · 自编）", "设 $\\alpha_1 = (1,1,1)^T$，$\\alpha_2 = (1,2,3)^T$，$\\alpha_3 = (1,3,a)^T$ 线性无关，求 $a$ 的取值范围。<br><br><strong>解</strong>：$|A| = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & a \\end{vmatrix} = 1(2a - 9) - 1(a - 3) + 1(3 - 2) = 2a - 9 - a + 3 + 1 = a - 5$<br><br>线性无关 $\\iff |A| \\neq 0 \\iff a \\neq 5$。<br><br><span style=\"color:#30D158;\">💡 对照：同一题若问「$a$ 为何值时线性相关」，答案就是 $a = 5$，此时 $\\alpha_3 = -\\alpha_1 + 2\\alpha_2$。相关 / 无关就是同一根 $|A|=0$ 的正反两问。</span>")}
+
+            ${groupTitle('fa-3', '题型 3：多个向量 · 选项组合判断哪个线性相关', '#0A84FF')}
+            <div class="formula-card" style="--card-accent:#0A84FF;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    <strong>套路</strong>：题目给出一组具体向量，四个选项各是一种「向量组合」，逐个拼行列式（或先扫成比例关系），找出 $|A| = 0$ 的那个组合。<strong>优先用速判结论</strong>（成比例、含零向量、个数超维数）秒杀部分选项，剩下的再算。
+                </div>
+            </div>
+            ${exampleBox("⭐ 专升本真题（2024 年四川专升本 · 高等数学 · 选择题第 10 题，回忆版）", "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 4 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 2 \\end{pmatrix}$，$\\alpha_3 = \\begin{pmatrix} 2 \\\\ 5 \\\\ 5 \\end{pmatrix}$，判断该向量组的线性相关性（原题为选择题，选项判断「线性相关 / 线性无关」；回忆版文字有缺损，此处按核心考点完整呈现）。<br><br><strong>解</strong>：个数 = 维数，拼行列式：<br>$|A| = \\begin{vmatrix} 1 & 1 & 2 \\\\ 1 & 3 & 5 \\\\ 4 & 2 & 5 \\end{vmatrix} = 1(15 - 10) - 1(5 - 20) + 2(2 - 12) = 5 + 15 - 20 = 0$<br><br>$|A| = 0$ ⟹ <strong>线性相关</strong>。<br><br><span style=\"color:#30D158;\">💡 深挖一层：$|A| = 0$ 但没有两列成比例，说明是「一个被另两个表示」型的相关。解 $k_1\\alpha_1 + k_2\\alpha_2 = \\alpha_3$ 得 $k_1 = \\frac{1}{2}, k_2 = \\frac{3}{2}$，即 $\\alpha_3 = \\frac{1}{2}\\alpha_1 + \\frac{3}{2}\\alpha_2$（也就是 $2\\alpha_3 = \\alpha_1 + 3\\alpha_2$）。可见相关但不成比例只发生在「3 个及以上向量」的组里——两个向量相关就一定是成比例（速判 ②）。</span>")}
+
+            ${groupTitle('fa-4', '题型 4：抽象型 · 无关组的组合仍无关（次高频）', '#BF5AF2')}
+            <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    <strong>套路</strong>：已知 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，判断它们的线性组合是否无关。方法：设组合为零，把条件代入，<strong>用无关性逼出所有系数为零</strong>。
+                </div>
+            </div>
+            ${exampleBox("典型例题（专升本科目难度 · 自编）", "设 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，判断 $\\beta_1 = \\alpha_1 + \\alpha_2$，$\\beta_2 = \\alpha_2 + \\alpha_3$，$\\beta_3 = \\alpha_3 + \\alpha_1$ 的线性相关性。<br><br><strong>解</strong>：设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = \\mathbf{0}$，整理得 $(k_1 + k_3)\\alpha_1 + (k_1 + k_2)\\alpha_2 + (k_2 + k_3)\\alpha_3 = \\mathbf{0}$。由 $\\alpha_1, \\alpha_2, \\alpha_3$ <strong>线性无关</strong>，各系数必须全为零：<br>$\\begin{cases} k_1 + k_3 = 0 \\\\ k_1 + k_2 = 0 \\\\ k_2 + k_3 = 0 \\end{cases}$，系数行列式 $\\begin{vmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{vmatrix} = 2 \\neq 0$<br><br>只有零解 $k_1 = k_2 = k_3 = 0$，故 $\\beta_1, \\beta_2, \\beta_3$ <strong>线性无关</strong>。<br><br><span style=\"color:#FF3B30;\">💡 要点：抽象型归结到底还是「齐次方程组只有零解 ⟺ 无关」，只是「系数行列式」由题给条件构成。本题行列式 $= 2 \\neq 0$ 是「无关」的判据；若换成 $\\beta_1 = \\alpha_1 - \\alpha_2,\\ \\beta_2 = \\alpha_2 - \\alpha_3,\\ \\beta_3 = \\alpha_3 - \\alpha_1$，行列式 $= 0$，三向量<strong>相关</strong>（相加为零向量）。加减循环组合是常见陷阱。</span>")}
+            ${exampleBox("速判型例题（结论 ⑥ · 选择题）", "「$4$ 个 $3$ 维向量组成的向量组」的线性相关性？<br><br><strong>解</strong>：向量个数 $4 &gt;$ 维数 $3$，由速判 ⑥ <strong>必线性相关</strong>——一秒出答案，行列式都拼不出来（4 列摆不进 3 阶方阵）。")}
+        </div>
+    `;
+    // === 极大线性无关组 ===
+    const maxBody = `
+        <div class="detail-section" id="vg-max">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-crown"></i> 五、极大线性无关组</div>
+            <div class="section-desc">「能表示 → 极大无关组」的逻辑链 + 标准求法：列拼矩阵 → 行变换 → 主元列。</div>
+
+            ${groupTitle('fa-1', '5.1 定义与「能表示 → 极大无关组」的逻辑链', '#FFD60A')}
+            <div class="formula-card" style="--card-accent:#FFD60A;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    向量组 $\\alpha_1, \\alpha_2, \\cdots, \\alpha_s$ 的一个<strong>部分组</strong> $\\alpha_{i_1}, \\cdots, \\alpha_{i_r}$ 若满足两条：<br>
+                    <strong>1. 自身线性无关</strong>；<br>
+                    <strong>2. 组内其余向量都能由它线性表示</strong>；<br>
+                    则称它为原向量组的一个<strong>极大线性无关组</strong>。
+                </div>
+            </div>
+            <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:2;">
+                    <strong>逻辑链（把 1.3 节的三句话串起来）</strong>：<br>
+                    $k_1\\alpha_1 + k_2\\alpha_2 = \\alpha_3$ <strong>能表示</strong><br>
+                    ↓（移项：$k_1\\alpha_1 + k_2\\alpha_2 - \\alpha_3 = \\mathbf{0}$，系数不全为零）<br>
+                    $\\alpha_1, \\alpha_2, \\alpha_3$ <strong>线性相关</strong><br>
+                    ↓（若 $\\alpha_1, \\alpha_2$ 本身无关：相关只能来自 $\\alpha_3$ 的「多余」）<br>
+                    $\\alpha_3$ 可由 $\\alpha_1, \\alpha_2$ <strong>表示（唯一）</strong><br>
+                    ↓（$\\alpha_1, \\alpha_2$ 无关 + 其余向量全可表示 = 两条定义全满足）<br>
+                    $\\{\\alpha_1, \\alpha_2\\}$ 是 $\\{\\alpha_1, \\alpha_2, \\alpha_3\\}$ 的<strong>极大线性无关组</strong>
+                </div>
+            </div>
+            ${memoryBox('一句话记忆', '极大无关组 = 「留下无关的主力，多余的全被表示」。「能表示」说明那个向量是多余的，把它从组里踢出去，剩下的无关部分组就是极大无关组。')}
+            ${memoryBox('要点', '极大无关组<strong>不唯一</strong>（如 $\\{\\alpha_1, \\alpha_2\\}$ 与 $\\{\\alpha_1, \\alpha_3\\}$ 可能都是），但<strong>所含向量个数唯一</strong>——这个个数就是向量组的<strong>秩</strong>。极大无关组自身必须<strong>无关</strong>，这是定义第一条，不能只看「能表示」：若 $\\alpha_1, \\alpha_2$ 自己相关（成比例），即使 $\\alpha_3$ 能表示，$\\{\\alpha_1, \\alpha_2\\}$ 也不配当极大无关组。')}
+
+            ${groupTitle('fa-2', '5.2 求法：列拼矩阵 → 行变换 → 主元列（★ 标准流程）', '#30D158')}
+            <div class="formula-card" style="--card-accent:#30D158;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$(\\alpha_1, \\alpha_2, \\cdots, \\alpha_s) \\xrightarrow{\\text{只用初等行变换}} \\text{行阶梯形}$$
+                </div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    把向量按<strong>列</strong>拼成矩阵 $A = (\\alpha_1, \\alpha_2, \\cdots, \\alpha_s)$，只用<strong>初等行变换</strong>化为行阶梯：<br>
+                    • <strong>主元所在列 → 对应的向量组 = 一个极大线性无关组</strong>；<br>
+                    • 非零行数 = 秩 $r$；<br>
+                    • 继续化行最简形，<strong>非主元列的数字 = 该向量被极大无关组表示的系数</strong>。<br><br>
+                    <strong>为什么非主元列能直接读系数</strong>：行最简形中主元列都是单位列向量，第 $j$ 列（非主元）的数字 $(c_1, \\cdots, c_r)^T$ 就表示 $\\alpha_j = c_1\\alpha_{i_1} + \\cdots + c_r\\alpha_{i_r}$——因为行变换不改变列向量之间的线性关系。
+                </div>
+            </div>
+            ${memoryBox('铁律延续', '这里同样<strong>只能用行变换</strong>（列变换会改变列向量本身，表示关系全毁）。与解方程组、求秩完全一致。')}
+
+            ${groupTitle('fa-3', '5.3 例题：求极大无关组并表示其余向量', '#0A84FF')}
+            ${exampleBox("例题（专升本难度 · 自编）", "求向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{pmatrix}$，$\\alpha_3 = \\begin{pmatrix} 3 \\\\ 1 \\\\ 2 \\\\ 0 \\end{pmatrix}$，$\\alpha_4 = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ 的一个极大线性无关组，并把其余向量用该极大无关组线性表示。<br><br><strong>解</strong>：按列拼矩阵，作初等行变换：<br>$A = (\\alpha_1, \\alpha_2, \\alpha_3, \\alpha_4) = \\begin{pmatrix} 1 & 1 & 3 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 0 & 1 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix} \\xrightarrow{r_2 - r_1} \\begin{pmatrix} 1 & 1 & 3 & 0 \\\\ 0 & -1 & -2 & 1 \\\\ 0 & 1 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix} \\xrightarrow{r_3 + r_2} \\begin{pmatrix} 1 & 1 & 3 & 0 \\\\ 0 & -1 & -2 & 1 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix} \\xrightarrow{r_4 - \\frac{1}{2}r_3} \\begin{pmatrix} 1 & 1 & 3 & 0 \\\\ 0 & -1 & -2 & 1 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$<br><br>行阶梯有 3 个非零行，<strong>秩 $r = 3$</strong>；主元位于第 1、2、4 列 ⟹ <strong>$\\alpha_1, \\alpha_2, \\alpha_4$ 是一个极大线性无关组</strong>。<br><br>继续化行最简形（$r_3 \\div 2$，$r_2 \\times (-1)$，$r_1 - r_2$，$r_1 - r_3$，$r_2 + r_3$）：$\\xrightarrow{\\quad} \\begin{pmatrix} 1 & 0 & 1 & 0 \\\\ 0 & 1 & 2 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$<br><br>非主元的第 3 列数字为 $(1, 2, 0)^T$，直接读出表示式：$\\alpha_3 = 1 \\cdot \\alpha_1 + 2 \\cdot \\alpha_2 + 0 \\cdot \\alpha_4 = \\alpha_1 + 2\\alpha_2$。<br><br><span style=\"color:#30D158;\">💡 验证：$\\alpha_1 + 2\\alpha_2 = (1+2,\\ 1+0,\\ 0+2,\\ 0)^T = (3,1,2,0)^T = \\alpha_3$ ✓。读系数时只需看非主元列在本行阶梯中的数字，不需要再解方程组。</span>")}
+
+            ${groupTitle('fa-4', '5.4 真题数据贯穿：行列式法 ↔ 极大无关组 ↔ 秩，三视角互相印证', '#FF3B30')}
+            ${exampleBox("用题型 3 的 2024 四川真题数据走一遍极大无关组流程", "取 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 4 \\end{pmatrix}$，$\\alpha_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 2 \\end{pmatrix}$，$\\alpha_3 = \\begin{pmatrix} 2 \\\\ 5 \\\\ 5 \\end{pmatrix}$，按列拼矩阵并作行变换：<br>$(\\alpha_1, \\alpha_2, \\alpha_3) = \\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 3 & 5 \\\\ 4 & 2 & 5 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - r_1 \\\\ r_3 - 4r_1}} \\begin{pmatrix} 1 & 1 & 2 \\\\ 0 & 2 & 3 \\\\ 0 & -2 & -3 \\end{pmatrix} \\xrightarrow{r_3 + r_2} \\begin{pmatrix} 1 & 1 & 2 \\\\ 0 & 2 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$<br><br><strong>三个视角读同一张行阶梯</strong>：<br>• <strong>行列式法</strong>：$|A| = 0$ → 线性<strong>相关</strong> ✓；<br>• <strong>秩</strong>：非零行 2 行，$r = 2 &lt; 3$ → 秩 &lt; 向量个数 ⟺ 相关 ✓；<br>• <strong>极大无关组</strong>：主元在第 1、2 列 → $\\alpha_1, \\alpha_2$ 是极大无关组。<br><br>化行最简（$r_2 \\div 2$，$r_1 - r_2$）：$\\begin{pmatrix} 1 & 0 & \\frac{1}{2} \\\\ 0 & 1 & \\frac{3}{2} \\\\ 0 & 0 & 0 \\end{pmatrix}$，读第 3 列：$\\alpha_3 = \\frac{1}{2}\\alpha_1 + \\frac{3}{2}\\alpha_2$——与题型 3 解方程组的结果<strong>完全一致</strong>（$2\\alpha_3 = \\alpha_1 + 3\\alpha_2$）。<br><br><span style=\"color:#FFD60A;\">🔑 一套数据三种问法，专升本最爱的考法矩阵：问「是否相关」→ 拼行列式看 $|A|$；问「极大无关组 + 表示」→ 行变换找主元列；问「秩」→ 数非零行。三者答案天然一致，考哪问答哪个，工具都是同一张行阶梯。</span>")}
+        </div>
+    `;
+    // === 秩与联动 ===
+    const rankBody = `
+        <div class="detail-section" id="vg-rank">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-link"></i> 六、向量组的秩与全章联动</div>
+            <div class="section-desc">秩是唯一不变的「骨架大小」，也是把全章与行列式、矩阵、方程组串起来的那根线。</div>
+
+            ${groupTitle('fa-1', '6.1 秩：个数唯一的东西', '#FFD60A')}
+            <div class="formula-card" style="--card-accent:#FFD60A;margin-bottom:1rem;">
+                <div class="formula-block" style="border:none;background:none;padding:0;">
+                    $$r = \\text{极大线性无关组所含向量的个数} = R(A)$$
+                </div>
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);">
+                    向量组 $\\alpha_1, \\cdots, \\alpha_s$ 的<strong>秩</strong> $r$ = 极大线性无关组所含向量的<strong>个数</strong> = 把向量按列拼成矩阵后的 $R(A)$（列拼行变换，数非零行）。<br>
+                    $$\\alpha_1, \\cdots, \\alpha_s \\text{ 线性相关} \\iff r &lt; s \\qquad \\text{线性无关} \\iff r = s$$
+                </div>
+            </div>
+            ${memoryBox('要点', '极大无关组可以换人（不唯一），但<strong>换人不换数</strong>——秩是唯一不变的「骨架大小」。')}
+
+            ${groupTitle('fa-2', '6.2 与线性方程组的联动（解的结构的地基）', '#0A84FF')}
+            <div class="formula-card" style="--card-accent:#0A84FF;margin-bottom:1rem;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.9;">
+                    第 12 章「齐次方程组基础解系含 $n - R(A)$ 个解」的地基就在本章：<br>
+                    • 基础解系 $\\eta_1, \\cdots, \\eta_{n-r}$ 是解空间的一个<strong>极大线性无关组</strong>；<br>
+                    • 通解 $X = c_1\\eta_1 + \\cdots + c_{n-r}\\eta_{n-r}$ 就是「其余向量（所有解）由极大无关组线性表示」。
+                </div>
+            </div>
+
+            ${groupTitle('fa-3', '6.3 与行列式、矩阵的联动', '#BF5AF2')}
+            <div class="formula-card" style="--card-accent:#BF5AF2;margin-bottom:1rem;">
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid var(--border-medium);">
+                        <th style="padding:0.5rem;text-align:left;">章节联动</th>
+                        <th style="padding:0.5rem;text-align:left;">联系</th>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">第 9 章 行列式</td><td style="padding:0.5rem;">$n$ 个 $n$ 维向量相关 ⟺ 拼出的行列式 $= 0$；$|A| \\neq 0$ ⟺ 无关 ⟺ 满秩</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">第 10 章 矩阵</td><td style="padding:0.5rem;">秩 $R(A)$ = 向量组的秩；行变换是唯一工具；含参矩阵「秩为 2 求参数」真题见 10 章例题 4（四川 2024 填空 16）</td></tr>
+                    <tr><td style="padding:0.5rem;">第 12 章 方程组</td><td style="padding:0.5rem;">相关 ⟺ $AK = \\mathbf{0}$ 有非零解；表示 ⟺ $(\\alpha_1, \\cdots, \\alpha_s \\mid \\beta)$ 有解；基础解系 = 解的极大无关组</td></tr>
+                </table>
+            </div>
+        </div>
+    `;
+    // === 速查·口诀 ===
+    const summaryBody = `
+        <div class="detail-section" id="vg-summary">
+            <div class="section-title" style="color:${C};"><i class="fa-solid fa-table-list"></i> 速查公式卡 · 记忆口诀</div>
+            <div class="section-desc">向量组核心结论一表打包，考前速查，也是翻卡记忆卡池。</div>
+
+            <div class="formula-grid">
+                ${formulaCard('相1', '线性相关', '$$k_1\\alpha_1+\\cdots+k_s\\alpha_s=\\mathbf{0} \\text{ 有非零解}$$', '存在不全为零的系数：有人搭便车', '#FF3B30')}
+                ${formulaCard('相2', '线性无关', '$$k_1\\alpha_1+\\cdots+k_s\\alpha_s=\\mathbf{0} \\text{ 只有零解}$$', '只有全零系数：谁也替代不了谁', '#30D158')}
+                ${formulaCard('相3', '行列式判据', '$$|A|\\neq0 \\iff \\text{无关},\\quad |A|=0 \\iff \\text{相关}$$', 'n 个 n 维按列拼方阵一锤定音', '#FFD60A')}
+                ${formulaCard('相4', '两个向量', '$$\\alpha,\\beta \\text{ 相关} \\iff \\text{对应分量成比例}$$', '秒判；(1,2,3) 与 (2,4,6) 相关', '#0A84FF')}
+                ${formulaCard('相5', '秒杀·含零向量', '$$\\text{含 } \\mathbf{0} \\text{ 的向量组必相关}$$', '零向量系数非零、其余取 0 即可', '#FF3B30')}
+                ${formulaCard('相6', '秒杀·超维', '$$n+1 \\text{ 个 } n \\text{ 维向量必相关}$$', '4 个 3 维向量放一起必相关，不用算', '#FF3B30')}
+                ${formulaCard('相7', '部分→整体', '$$\\text{部分相关} \\Rightarrow \\text{整体相关}$$', '坏分子进组，全组变坏', '#FF9F0A')}
+                ${formulaCard('相8', '整体→部分', '$$\\text{整体无关} \\Rightarrow \\text{部分无关}$$', '好组抽出来的部分仍是好组', '#30D158')}
+                ${formulaCard('相9', '无关组加向量', '$$\\text{无关组}+\\beta \\text{ 相关} \\iff \\beta \\text{ 可表示（唯一）}$$', '「加一个就相关」= 新向量是多余的', '#BF5AF2')}
+                ${formulaCard('表1', '线性表示', '$$\\beta=k_1\\alpha_1+k_2\\alpha_2+\\cdots+k_s\\alpha_s$$', 'β 可由 α₁…αₛ 线性表示', '#0A84FF')}
+                ${formulaCard('表2', '能否表示', '$$\\beta \\text{ 能否表示} \\iff (\\alpha_1,\\cdots,\\alpha_s\\mid\\beta) \\text{ 有解}$$', '解就是系数 k₁…kₛ', '#5AC8FA')}
+                ${formulaCard('表3', '能表示⟹相关', '$$k_1\\alpha_1+k_2\\alpha_2=\\alpha_3 \\Rightarrow \\text{三向量相关}$$', '移项后 α₃ 系数 −1≠0，系数不全为零', '#FF9F0A')}
+                ${formulaCard('判1', '相关求参数', '$$\\text{线性相关} \\iff |A|=0$$', '拼行列式令其为零，解出参数', '#FF3B30')}
+                ${formulaCard('判2', '双条件讨论', '$$|A|=(k-c_1)(k-c_2)\\cdots$$', '取根相关、避根无关，一个根都别漏', '#FF9F0A')}
+                ${formulaCard('判3', '抽象组合', '$$\\text{设组合为零} \\to \\text{用无关逼系数}$$', '归结为齐次方程组只有零解', '#BF5AF2')}
+                ${formulaCard('极1', '极大无关组定义', '$$\\text{① 自身无关 ② 其余全可由它表示}$$', '两条定义缺一不可', '#FFD60A')}
+                ${formulaCard('极2', '标准求法', '$$(\\alpha_1,\\cdots,\\alpha_s)\\xrightarrow{\\text{行变换}}\\text{行阶梯}$$', '主元所在列 = 极大线性无关组', '#30D158')}
+                ${formulaCard('极3', '读表示式', '$$\\text{行最简非主元列数字} = \\text{表示系数}$$', '不用再解方程组，直接读', '#0A84FF')}
+                ${formulaCard('极4', '换人不换数', '$$\\text{极大无关组不唯一，但个数唯一}$$', '个数 = 向量组的秩', '#5AC8FA')}
+                ${formulaCard('秩1', '向量组的秩', '$$r = \\text{极大无关组个数} = R(A)$$', '列拼矩阵行变换，数非零行', '#FFD60A')}
+                ${formulaCard('秩2', '相关 ⟺ 秩小', '$$r \\lt s \\iff \\text{相关},\\quad r = s \\iff \\text{无关}$$', '与行列式判据完全一致', '#FF3B30')}
+            </div>
+
+            ${groupTitle('fa-list-check', '速查总表', '#FF3B30')}
+            <div class="formula-card" style="--card-accent:#FF3B30;margin-bottom:1rem;">
+                <table style="width:100%;color:var(--text-secondary);font-size:0.85rem;border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid var(--border-medium);">
+                        <th style="padding:0.5rem;text-align:left;">类型</th>
+                        <th style="padding:0.5rem;text-align:left;">判定 / 操作</th>
+                        <th style="padding:0.5rem;text-align:left;">记忆点</th>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">相关的定义</td><td style="padding:0.5rem;">$k_1\\alpha_1 + \\cdots + k_s\\alpha_s = \\mathbf{0}$ 有非零解</td><td style="padding:0.5rem;">有搭便车</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">无关的定义</td><td style="padding:0.5rem;">只有全零系数</td><td style="padding:0.5rem;">谁也替代不了谁</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">两向量</td><td style="padding:0.5rem;">相关 ⟺ 成比例</td><td style="padding:0.5rem;">秒判</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">含零向量 / 个数 &gt; 维数</td><td style="padding:0.5rem;">必相关</td><td style="padding:0.5rem;">秒杀</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">部分 / 整体</td><td style="padding:0.5rem;">部分相关 ⟹ 整体相关；整体无关 ⟹ 部分无关</td><td style="padding:0.5rem;">单向传播</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">行列式法（个数 = 维数）</td><td style="padding:0.5rem;">$\\lvert A\\rvert \\neq 0$ 无关；$\\lvert A\\rvert = 0$ 相关</td><td style="padding:0.5rem;">拼方阵</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">相关求参数</td><td style="padding:0.5rem;">令 $\\lvert A\\rvert = 0$ 解方程</td><td style="padding:0.5rem;">题型 1</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">双条件讨论</td><td style="padding:0.5rem;">$\\lvert A\\rvert$ 因式分解：取根相关、避根无关</td><td style="padding:0.5rem;">别漏根</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">能否表示</td><td style="padding:0.5rem;">$(\\alpha_1, \\cdots \\mid \\beta)$ 方程组有解 ⟺ 能</td><td style="padding:0.5rem;">表示唯一 ⟺ 无关</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">极大无关组</td><td style="padding:0.5rem;">列拼 → 行变换 → 行阶梯 → 主元列</td><td style="padding:0.5rem;">只用行变换</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">表示系数</td><td style="padding:0.5rem;">行最简形非主元列数字直接读</td><td style="padding:0.5rem;">不用再解方程</td></tr>
+                    <tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:0.5rem;">秩</td><td style="padding:0.5rem;">极大无关组个数 = $R(A)$</td><td style="padding:0.5rem;">换人不换数</td></tr>
+                    <tr><td style="padding:0.5rem;">相关 ⟺ 秩小</td><td style="padding:0.5rem;">$r &lt; s$ 相关，$r = s$ 无关</td><td style="padding:0.5rem;">与行列式一致</td></tr>
+                </table>
+            </div>
+
+            ${groupTitle('fa-wand-magic-sparkles', '核心记忆口诀', '#BF5AF2')}
+            <div class="formula-card" style="--card-accent:#BF5AF2;">
+                <div class="formula-note" style="font-size:0.9rem;color:var(--text-secondary);line-height:2;">
+                    <strong>1. 行列式定生死</strong>：$n$ 个 $n$ 维拼方阵，$\\lvert A\\rvert\\neq0$ 无关，$\\lvert A\\rvert=0$ 相关。<br>
+                    <strong>2. 相关求参数</strong>：拼行列式令其为零；双条件题因式分解——<strong>取根相关、避根无关、一个根都别漏</strong>。<br>
+                    <strong>3. 秒杀三连</strong>：含零向量必相关；两向量相关必成比例；个数超过维数必相关。<br>
+                    <strong>4. 能表示 = 多余</strong>：$k_1\\alpha_1 + k_2\\alpha_2 = \\alpha_3$ 一成立，三向量必相关。<br>
+                    <strong>5. 极大无关组</strong>：无关的主力 + 其余全被表示；求法「列拼、行变、找主元」——<strong>主元列是极大无关组，非主元列数字读表示</strong>。<br>
+                    <strong>6. 换人不换数</strong>：极大无关组不唯一，但秩唯一。<br>
+                    <strong>7. 只用行变换</strong>：判相关、求秩、找极大无关组、解方程组，全线只用行变换。<br>
+                    <strong>8. 三视角一体</strong>：行列式为 0 ⟺ 秩 &lt; 个数 ⟺ 相关；同一张行阶梯，考哪问答哪个。
+                </div>
+            </div>
+        </div>
+    `;
+    return { title: '向量组详情（线性代数）', color: C, tabs, body: mapBody + representBody + relatedBody + detBody + typesBody + maxBody + rankBody + summaryBody };
+}
+
 
 // ---------- 第一章·函数·极限·连续详情 ----------
 function buildFunctionDetail() {
@@ -10450,6 +10811,7 @@ function buildDetailContent(type) {
         case 'linear': return buildLinearDetail();
         case 'matrix': return buildMatrixDetail();
         case 'linearSystem': return buildLinearSystemDetail();
+        case 'vectorGroup': return buildVectorGroupDetail();
     }
 }
 

@@ -7,7 +7,7 @@
     "只做增量添加，绝不改动现有页面架构 / 设计 / 风格",
     "公式唯一事实来源 = index.html 的 formulaCard 调用",
     "formulas.js 永远由脚本生成，禁止手改",
-    "模块集合固定为 {limit, deriv, integral, trig, diffEq, multivar, dblint, series, vector, linalg, matrix, linSys}，无 diff（微分已并入 deriv）；vector 为向量代数与空间解析几何独立章节；linalg / matrix / linSys 同属线性代数但是三个独立章节/入口",
+    "模块集合固定为 {limit, deriv, integral, trig, diffEq, multivar, dblint, series, vector, linalg, matrix, linSys, vecGroup}，无 diff（微分已并入 deriv）；vector 为向量代数与空间解析几何独立章节；linalg / matrix / linSys / vecGroup 同属线性代数但是四个独立章节/入口",
     "新增模块须同步：buildXxxDetail() + scripts/extractFormulas.mjs 的 sections/MODULE_ORDER + notes/00-笔记索引.md",
     "改动必须同时适配暗/浅双主题",
     "review.html 公式为自动同步，禁手动改其公式列表",
@@ -85,7 +85,9 @@
       "themeColor": "#FF6B9D",
       "notes": "notes/11-无穷级数.md",
       "formulaCount": 29,
-      "subTopics": ["知识地图 / 收敛定义与性质 / 三大基准级数 / 交错级数·莱布尼茨 / 正项级数判别法 / 绝对与条件收敛 / 幂级数·收敛域 / 幂级数·展开 / 幂级数·和函数"],
+      "subTopics": [
+        "知识地图 / 收敛定义与性质 / 三大基准级数 / 交错级数·莱布尼茨 / 正项级数判别法 / 绝对与条件收敛 / 幂级数·收敛域 / 幂级数·展开 / 幂级数·和函数"
+      ],
       "status": "done"
     },
     {
@@ -95,7 +97,9 @@
       "themeColor": "#8a7fae",
       "notes": "notes/13-向量代数与空间解析几何.md",
       "formulaCount": 75,
-      "subTopics": ["知识地图 / 向量及其计算 / 线性运算 / 数量积 / 向量积 / 位置·过渡篇 / 平面 / 直线 / 位置关系 / 夹角 / 距离 / 二次曲面 / 速查·口诀"],
+      "subTopics": [
+        "知识地图 / 向量及其计算 / 线性运算 / 数量积 / 向量积 / 位置·过渡篇 / 平面 / 直线 / 位置关系 / 夹角 / 距离 / 二次曲面 / 速查·口诀"
+      ],
       "status": "done"
     },
     {
@@ -123,10 +127,27 @@
       "themeColor": "#9b8bb4",
       "notes": "notes/12-线性方程组.md",
       "formulaCount": 20,
-      "subTopics": ["知识地图 / 概念与矩阵表示 / 求解方程组 / 解的判定 / 题型实战 / 解的结构 / 解题框架 / 速查·口诀"],
+      "subTopics": [
+        "知识地图 / 概念与矩阵表示 / 求解方程组 / 解的判定 / 题型实战 / 解的结构 / 解题框架 / 速查·口诀"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "vecGroup",
+      "title": "线性代数·向量组（线性相关性）",
+      "buildFn": "buildVectorGroupDetail",
+      "themeColor": "#a89bc9",
+      "notes": "notes/14-线性代数-向量组.md",
+      "formulaCount": 21,
+      "subTopics": [
+        "知识地图 / 向量与线性表示 / 相关与无关 / 行列式判定法 / 题型实战 / 极大线性无关组 / 秩与联动 / 速查·口诀"
+      ],
       "status": "done"
     }
   ],
-  "totals": { "modules": 12, "formulas": 438 },
-  "evidence": "node scripts/extractFormulas.mjs → 抽出 320 条 formulaCard，分 10 个模块（deriv 87 / integral 69 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / linalg 7 / matrix 37 / limit 13）；无穷级数于 2026-09-05 作为独立 module=series 插入学习路径（二重积分之后、行列式之前），buildSeriesDetail 9 个 tab（首 tab 为知识地图），首页新增无穷级数入口，抽提脚本 sections/MODULE_ORDER 同步；行列式/矩阵顺延。2026-10-04 矩阵章节增量：初等变换·秩 tab 丰富 4.3 行阶梯/行最简 + 4.4 矩阵的秩（定义要点、对比表、例题、练习、易错坑）+ 已知秩求参数题型（四川2024专升本真题 + 4阶提升）；逆·伴随 tab 新增 3.7 逆矩阵运算公式总结、3.8 矩阵方程类型与解法（含 2022 重庆专升本第19题 AX=A+2X）、3.9 求矩阵 n 次方（相似法 AP=PB ⇒ A^n=PB^nP^{-1}，难度递进三例），并补三种求逆方法例题（伴随法/初等行变换/增广矩阵），速查卡 matrix 29→37 条。2026-10-11 逆矩阵再增量：3.1 新增「求逆方法怎么选」分阶策略表（二阶公式法/三阶及以上初等行变换）+ 三阶行变换求逆例题；3.2 补二阶伴随例题与三阶伴随例题（直观展示代数余子式按位摆→转置）；新增 3.8 两种常用求逆技巧（抽象矩阵用定义凑 AB=E、对角阵求逆写倒数）；4.1 新增「行列式换行变号 vs 矩阵换行不变号」方程组视角易混淆说明；速查卡 matrix 37→41 条（逆6 分阶/逆7 抽象定义法/逆8 对角阵/初3 换行变号对比）。2026-10-16 新增「线性方程组」独立章节 module=linSys（行列式/矩阵之后）：buildLinearSystemDetail 8 个 tab（首 tab 知识地图：知识地图/概念与矩阵表示/求解方程组/解的判定/题型实战/解的结构/解题框架/速查·口诀），首页 path-home 新增入口行（#9b8bb4）+ swiper 卡 09 + 总览模块推荐卡；抽提脚本 sections/MODULE_ORDER 同步；速查卡 linSys 20 条；notes/12-线性方程组.md 完整笔记（含河北2023专升本《高数(一)》大纲样题第18题）并在 00-笔记索引.md 登记为第 11 章。证据：抽出 344 条 formulaCard，分 11 个模块（limit 13 / deriv 87 / integral 69 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / linalg 7 / matrix 41 / linSys 20）；内联脚本 new Function 语法检查 errors=0（JSON-LD 除外）；vm 执行 buildLinearSystemDetail 成功：8 section id 唯一、13 张例题翻卡、42 个公式块；formulas.js import 验证 MODULES 含 linSys:20。2026-11-13 新增「向量代数与空间解析几何」独立章节 module=vector（无穷级数之后、行列式之前）：buildVectorDetail 13 个 tab（首 tab 知识地图：知识地图/向量及其计算/线性运算/数量积/向量积/位置·过渡篇/平面/直线/位置关系/夹角/距离/二次曲面/速查·口诀），首页 path-home 新增入口行（#8a7fae），总览/路由/抽提脚本 sections 与 MODULE_ORDER 同步；notes/13-向量代数与空间解析几何.md 完整笔记并在 00-笔记索引.md 登记为第 09 章；含 2024 四川/河北、2025 山东/河北/浙江/福建/江苏等近期真题与变式。证据：抽出 437 条 formulaCard，分 12 个模块（limit 13 / deriv 94 / integral 80 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / vector 75 / linalg 7 / matrix 41 / linSys 20）；内联脚本 new Function 语法检查 errors=0（JSON-LD 除外）；vm 执行 buildVectorDetail 成功：13 section id 唯一、36 张例题翻卡、76 个 formula-card 容器、1 个空间直角坐标系 SVG、undefined=0；KaTeX 0.16.9 逐条渲染 vector 75 条公式 errors=0；formulas.js import 验证 MODULES 含 vector:75；npm run build 成功（7 个 HTML），dist/output 含 vector 入口与 formulas.js vector:75；2026-11-27 行列式增量：特殊行列式新增「3.1 上三角与下三角行列式（化三角法）」——上下三角定义与主对角连乘公式、两步法（按列化零 + 找 1 化零）、找 1 的三种手段（互换/提公因式/倍加）、三阶例题；原范德蒙德/行和相同/爪形/分块顺延为 3.2–3.5；知识地图、速查表、8 条口诀、核心公式卡同步；formulas.js 手动追加 linalg_008（未跑抽提脚本，避免覆盖）。证据：linalg 8 条、总公式 438 条。"
+  "totals": {
+    "modules": 13,
+    "formulas": 459
+  },
+  "evidence": "node scripts/extractFormulas.mjs → 抽出 320 条 formulaCard，分 10 个模块（deriv 87 / integral 69 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / linalg 7 / matrix 37 / limit 13）；无穷级数于 2026-09-05 作为独立 module=series 插入学习路径（二重积分之后、行列式之前），buildSeriesDetail 9 个 tab（首 tab 为知识地图），首页新增无穷级数入口，抽提脚本 sections/MODULE_ORDER 同步；行列式/矩阵顺延。2026-10-04 矩阵章节增量：初等变换·秩 tab 丰富 4.3 行阶梯/行最简 + 4.4 矩阵的秩（定义要点、对比表、例题、练习、易错坑）+ 已知秩求参数题型（四川2024专升本真题 + 4阶提升）；逆·伴随 tab 新增 3.7 逆矩阵运算公式总结、3.8 矩阵方程类型与解法（含 2022 重庆专升本第19题 AX=A+2X）、3.9 求矩阵 n 次方（相似法 AP=PB ⇒ A^n=PB^nP^{-1}，难度递进三例），并补三种求逆方法例题（伴随法/初等行变换/增广矩阵），速查卡 matrix 29→37 条。2026-10-11 逆矩阵再增量：3.1 新增「求逆方法怎么选」分阶策略表（二阶公式法/三阶及以上初等行变换）+ 三阶行变换求逆例题；3.2 补二阶伴随例题与三阶伴随例题（直观展示代数余子式按位摆→转置）；新增 3.8 两种常用求逆技巧（抽象矩阵用定义凑 AB=E、对角阵求逆写倒数）；4.1 新增「行列式换行变号 vs 矩阵换行不变号」方程组视角易混淆说明；速查卡 matrix 37→41 条（逆6 分阶/逆7 抽象定义法/逆8 对角阵/初3 换行变号对比）。2026-10-16 新增「线性方程组」独立章节 module=linSys（行列式/矩阵之后）：buildLinearSystemDetail 8 个 tab（首 tab 知识地图：知识地图/概念与矩阵表示/求解方程组/解的判定/题型实战/解的结构/解题框架/速查·口诀），首页 path-home 新增入口行（#9b8bb4）+ swiper 卡 09 + 总览模块推荐卡；抽提脚本 sections/MODULE_ORDER 同步；速查卡 linSys 20 条；notes/12-线性方程组.md 完整笔记（含河北2023专升本《高数(一)》大纲样题第18题）并在 00-笔记索引.md 登记为第 11 章。证据：抽出 344 条 formulaCard，分 11 个模块（limit 13 / deriv 87 / integral 69 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / linalg 7 / matrix 41 / linSys 20）；内联脚本 new Function 语法检查 errors=0（JSON-LD 除外）；vm 执行 buildLinearSystemDetail 成功：8 section id 唯一、13 张例题翻卡、42 个公式块；formulas.js import 验证 MODULES 含 linSys:20。2026-11-13 新增「向量代数与空间解析几何」独立章节 module=vector（无穷级数之后、行列式之前）：buildVectorDetail 13 个 tab（首 tab 知识地图：知识地图/向量及其计算/线性运算/数量积/向量积/位置·过渡篇/平面/直线/位置关系/夹角/距离/二次曲面/速查·口诀），首页 path-home 新增入口行（#8a7fae），总览/路由/抽提脚本 sections 与 MODULE_ORDER 同步；notes/13-向量代数与空间解析几何.md 完整笔记并在 00-笔记索引.md 登记为第 09 章；含 2024 四川/河北、2025 山东/河北/浙江/福建/江苏等近期真题与变式。证据：抽出 437 条 formulaCard，分 12 个模块（limit 13 / deriv 94 / integral 80 / trig 41 / diffEq 9 / multivar 10 / dblint 18 / series 29 / vector 75 / linalg 7 / matrix 41 / linSys 20）；内联脚本 new Function 语法检查 errors=0（JSON-LD 除外）；vm 执行 buildVectorDetail 成功：13 section id 唯一、36 张例题翻卡、76 个 formula-card 容器、1 个空间直角坐标系 SVG、undefined=0；KaTeX 0.16.9 逐条渲染 vector 75 条公式 errors=0；formulas.js import 验证 MODULES 含 vector:75；npm run build 成功（7 个 HTML），dist/output 含 vector 入口与 formulas.js vector:75；2026-11-27 行列式增量：特殊行列式新增「3.1 上三角与下三角行列式（化三角法）」——上下三角定义与主对角连乘公式、两步法（按列化零 + 找 1 化零）、找 1 的三种手段（互换/提公因式/倍加）、三阶例题；原范德蒙德/行和相同/爪形/分块顺延为 3.2–3.5；知识地图、速查表、8 条口诀、核心公式卡同步；formulas.js 手动追加 linalg_008（未跑抽提脚本，避免覆盖）。证据：linalg 8 条、总公式 438 条。 2026-12-30 新增「线性代数·向量组（线性相关性）」线代收官章节 module=vecGroup（linSys 之后）：buildVectorGroupDetail 8 个 tab（首 tab 知识地图：知识地图/向量与线性表示/相关与无关/行列式判定法/题型实战/极大线性无关组/秩与联动/速查·口诀），首页 path-home 新增入口行（#a89bc9）+ 路由 case vectorGroup + header 13 MODULES；抽提脚本 sections/MODULE_ORDER 同步；notes/14-线性代数-向量组.md 完整笔记（经用户审核）并在 00-笔记索引.md 登记为第 13 章。真题：2025 四川选择 10（线性相关求 a=-2）、2024 四川选择 10（行列式=0 相关，同数据贯通行列式/极大无关组/秩三视角）；经典题 (k-3)(k+2) 双条件讨论；自编题全部标注。证据：抽出 459 条 formulaCard 分 13 模块（vecGroup 21，其余不变）；主内联脚本 new Function 语法检查通过；vm 执行 buildVectorGroupDetail 成功（8 tab↔8 section 一一对应、21 卡、KaTeX 定界符平衡）；HTTP 200 验证 index/formulas.js 含 vecGroup。浏览器真机验证 BLOCKED（环境 viewport 故障，非代码问题）。"
 }

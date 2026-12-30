@@ -101,7 +101,7 @@ function inferModule(color) {
 }
 
 // 章节顺序（用于 MODULES 输出排序，按学习路径）
-const MODULE_ORDER = ['limit', 'deriv', 'integral', 'trig', 'diffEq', 'multivar', 'dblint', 'series', 'vector', 'linalg', 'matrix', 'linSys'];
+const MODULE_ORDER = ['limit', 'deriv', 'integral', 'trig', 'diffEq', 'multivar', 'dblint', 'series', 'vector', 'linalg', 'matrix', 'linSys', 'vecGroup'];
 
 // 用 buildXxxDetail 的位置切分 cards
 function splitBySection(src, cards) {
@@ -120,6 +120,7 @@ function splitBySection(src, cards) {
     { name: 'linear', title: '线性代数·行列式', module: 'linalg', color: '#5AC8FA' },
     { name: 'matrix', title: '线性代数·矩阵', module: 'matrix', color: '#5AC8FA' },
     { name: 'linearSystem', title: '线性代数·线性方程组', module: 'linSys', color: '#9b8bb4' },
+    { name: 'vectorGroup', title: '线性代数·向量组', module: 'vecGroup', color: '#a89bc9' },
   ];
 
   // 找每个 formulaCard 在 src 中的位置（排除函数定义行）
@@ -218,7 +219,7 @@ const lines = [];
 lines.push('// 公式数据（自动从 src/index.html 抽提，勿手改）');
 lines.push('// 由 scripts/extractFormulas.mjs 生成');
 lines.push('// 字段：module / id / num / label / formula / note / color');
-lines.push('// module ∈ { limit, deriv, integral, trig, diffEq, multivar, dblint, series, vector, linalg, matrix, linSys }');
+lines.push('// module ∈ { limit, deriv, integral, trig, diffEq, multivar, dblint, series, vector, linalg, matrix, linSys, vecGroup }');
 lines.push('');
 lines.push('export const FORMULAS = [');
 for (const f of formulaList) {
